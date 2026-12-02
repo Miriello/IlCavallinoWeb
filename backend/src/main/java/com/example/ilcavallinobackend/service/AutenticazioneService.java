@@ -1,6 +1,6 @@
 package com.example.ilcavallinobackend.service;
 
-import com.example.ilcavallinobackend.exception.NonPermessoException;
+import com.example.ilcavallinobackend.exception.ErroreInserimentoException;
 import com.example.ilcavallinobackend.model.dto.AutenticazioneResponse;
 import com.example.ilcavallinobackend.model.dto.LoginRequest;
 import com.example.ilcavallinobackend.model.dto.RegistrazioneRequest;
@@ -61,10 +61,10 @@ public class AutenticazioneService {
     @Transactional
     public AutenticazioneResponse registrazione(RegistrazioneRequest request ){
         if(utenteRepository.existsByUsername(request.getUsername())){
-            throw new NonPermessoException("Username già presente");
+            throw new ErroreInserimentoException("Username già presente");
         }
         if(utenteRepository.existsByEmail(request.getEmail())){
-            throw new NonPermessoException("Email già presente");
+            throw new ErroreInserimentoException("Email già presente");
         }
         Utente utente = new Utente(request.getUsername(),passwordEncoder.encode(request.getPassword()),request.getEmail(), Ruolo.USER);
         Carrello carrello = carrelloRepository.save(new Carrello());

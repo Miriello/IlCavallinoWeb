@@ -1,6 +1,6 @@
 package com.example.ilcavallinobackend.service;
 
-import com.example.ilcavallinobackend.exception.NonPermessoException;
+import com.example.ilcavallinobackend.exception.ErroreInserimentoException;
 import com.example.ilcavallinobackend.exception.NonTrovatoExcepiton;
 import com.example.ilcavallinobackend.mapper.CarrelloMapper;
 import com.example.ilcavallinobackend.model.dto.CarrelloDTO;
@@ -33,7 +33,7 @@ public class CarrelloService {
     @Transactional
     public CarrelloDTO aggiungiAlCarrello(Utente utente, long idProdotto, int unita){
         if(unita <= 0){
-            throw new NonPermessoException("La quantità deve essere maggiore di zero");
+            throw new ErroreInserimentoException("La quantità deve essere maggiore di zero");
         }
         Prodotto prodotto = prodottoRepository.findById(idProdotto).orElseThrow(() -> new NonTrovatoExcepiton("Prodotto non trovato"));
         Carrello carrello = carrelloRepository.attivaLock(utente);

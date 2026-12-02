@@ -1,8 +1,7 @@
 package com.example.ilcavallinobackend.service;
 
-import com.example.ilcavallinobackend.exception.NonPermessoException;
+import com.example.ilcavallinobackend.exception.AccessoNegatoException;
 import com.example.ilcavallinobackend.exception.NonTrovatoExcepiton;
-import com.example.ilcavallinobackend.exception.PermessoNegato;
 import com.example.ilcavallinobackend.mapper.OrdineMapper;
 import com.example.ilcavallinobackend.model.entity.*;
 import com.example.ilcavallinobackend.model.dto.OrdineDTO;
@@ -57,7 +56,7 @@ public class OrdineService {
 
         if (utente.getRuolo() != Ruolo.ADMIN &&
                 ordine.getUtente().getId() != utente.getId()) {
-            throw new PermessoNegato("Accesso non autorizzato");
+            throw new AccessoNegatoException("Accesso non autorizzato");
         }
 
         return OrdineMapper.toDTO(ordine);
@@ -73,7 +72,7 @@ public class OrdineService {
     public OrdineDTO creaOrdine(Utente utente){
         Carrello carrello = carrelloRepository.attivaLock(utente);
         if(carrello.getElenco().isEmpty()){
-            throw new NonPermessoException("Il carrello è vuoto!");
+            throw new NonTrovatoExcepiton("Il carrello è vuoto!");
         }
         Ordine ordine = new Ordine();
         ordine.setData(LocalDate.now());
