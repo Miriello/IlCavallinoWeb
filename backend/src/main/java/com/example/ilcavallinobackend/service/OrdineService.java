@@ -1,7 +1,7 @@
 package com.example.ilcavallinobackend.service;
 
 import com.example.ilcavallinobackend.exception.AccessoNegatoException;
-import com.example.ilcavallinobackend.exception.NonTrovatoExcepiton;
+import com.example.ilcavallinobackend.exception.NonTrovatoException;
 import com.example.ilcavallinobackend.mapper.OrdineMapper;
 import com.example.ilcavallinobackend.model.entity.*;
 import com.example.ilcavallinobackend.model.dto.OrdineDTO;
@@ -51,7 +51,7 @@ public class OrdineService {
     public OrdineDTO getOrdine(long id, Utente utente) {
         Ordine ordine = ordineRepository.findById(id)
                 .orElseThrow(() ->
-                        new NonTrovatoExcepiton("Ordine non trovato")
+                        new NonTrovatoException("Ordine non trovato")
                 );
 
         if (utente.getRuolo() != Ruolo.ADMIN &&
@@ -72,7 +72,7 @@ public class OrdineService {
     public OrdineDTO creaOrdine(Utente utente){
         Carrello carrello = carrelloRepository.attivaLock(utente);
         if(carrello.getElenco().isEmpty()){
-            throw new NonTrovatoExcepiton("Il carrello è vuoto!");
+            throw new NonTrovatoException("Il carrello è vuoto!");
         }
         Ordine ordine = new Ordine();
         ordine.setData(LocalDate.now());
@@ -92,7 +92,7 @@ public class OrdineService {
     }
     @Transactional
     public void eliminaOrdine(long id){
-        Ordine daCancellare = ordineRepository.findById(id).orElseThrow(()-> new NonTrovatoExcepiton("Ordine non presente"));
+        Ordine daCancellare = ordineRepository.findById(id).orElseThrow(()-> new NonTrovatoException("Ordine non presente"));
         ordineRepository.delete(daCancellare);
         ordineRepository.flush();
         carrelloRepository.deleteById(daCancellare.getCarrello().getId());
