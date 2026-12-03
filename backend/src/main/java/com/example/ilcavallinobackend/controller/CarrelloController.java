@@ -34,8 +34,15 @@ public class CarrelloController {
         return ResponseEntity.ok(carrello);
     }
     @DeleteMapping("/svuota")
-    public ResponseEntity<CarrelloDTO> svuotaCarrello(@AuthenticationPrincipal Utente utente){
+    public ResponseEntity<CarrelloDTO> svuotaCarrello(@AuthenticationPrincipal Utente utente) {
         CarrelloDTO carrello = carrelloService.svuotaCarrello(utente);
+        return ResponseEntity.ok(carrello);
+    }
+
+    // ANCHE SE MAPPATA COME PUT, QUESTA OPERAZIONE NON SARA' IDEMPOTENTE.
+    @PutMapping
+    public ResponseEntity<CarrelloDTO> modificaCarrello(@AuthenticationPrincipal Utente utente, @RequestParam long idProdotto, @RequestParam boolean aumento){
+        CarrelloDTO carrello = carrelloService.modificaCarrello(utente, idProdotto, aumento);
         return ResponseEntity.ok(carrello);
     }
 }

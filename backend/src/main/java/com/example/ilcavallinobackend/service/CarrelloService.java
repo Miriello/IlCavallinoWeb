@@ -72,4 +72,21 @@ public class CarrelloService {
         return CarrelloMapper.toDTO(carrelloRepository.save(carrello));
     }
 
+    @Transactional
+    public CarrelloDTO modificaCarrello(Utente utente, long idProdotto, boolean aumento){
+        Carrello carrello = carrelloRepository.attivaLock(utente);
+        Prodotto prodotto = prodottoRepository.findById(idProdotto).orElseThrow(()-> new NonTrovatoException("Prodotto non trovato"));
+        if(!carrello.prodottoPresente(prodotto)){
+            throw new ErroreInserimentoException("Prodotto non presente nel carrello");
+        }
+        int quantita = carrello.getQuantitaProdotto(prodotto);
+        if(aumento){
+            quantita++;
+        } else {
+            quantita--;
+        }
+        carrello.modificaQuantita(prodotto,quantita);
+        return CarrelloMapper.toDTO(carrelloRepository.save(carrello));
+    }
+
 }
