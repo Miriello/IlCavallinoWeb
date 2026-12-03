@@ -7,6 +7,7 @@ import { IngredienteService } from '../../services/ingrediente';
 import { AllergeneService } from '../../services/allergene';
 import { Ingrediente } from '../../models/ingrediente';
 import { Allergene } from '../../models/allergene';
+import { Observable } from 'rxjs';
 
 @Component({
   imports: [Card, IngredienteList,AllergeneList, FormsModule],
@@ -35,6 +36,14 @@ export class Ingredienti implements OnInit{
         this.allergeni.set(risposta);
       }
     })
+  }
+
+  modificaIngrediente(idIngrediente:number, ingrediente:Ingrediente): Observable<Ingrediente>{
+    this.IngredienteService.modificaIngrediente(idIngrediente,ingrediente);
+  }
+
+  rimuoviIngrediente(idIngrediente:number):void{
+    this.IngredienteService.eliminaIngrediente(idIngrediente);
   }
 
   ngOnInit(): void {

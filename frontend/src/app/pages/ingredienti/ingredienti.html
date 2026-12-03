@@ -1,5 +1,7 @@
 <app-card titolo = "Pagina ingredienti">
   @for(ingrediente of ingredienti(); track ingrediente.id){
-    <app-ingrediente-list [ingrediente] ="ingrediente"/>
+    <app-ingrediente-list [ingrediente] ="ingrediente"
+    (modifica)="modificaIngrediente($event)"
+    (rimuovi)="rimuoviIngrediente($event)"/>
   }
 </app-card>

@@ -1,6 +1,8 @@
 <app-card titolo = "Allergeni">
   @for(allergene of allergeni(); track allergene.id){
     <app-allergene-list 
-    [allergene]= "allergene" />
+    [allergene]= "allergene" 
+    (modifica)="modificaAllergene"
+    (rimuovi)="rimuoviAllergene"/>
   }
   </app-card>
