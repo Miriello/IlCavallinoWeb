@@ -5,9 +5,10 @@ import { OrdineService } from '../../services/ordine';
 import { inject } from '@angular/core';
 import { signal } from '@angular/core';
 import { RigaCarrello } from '../../models/rigaCarrello';
+import { Card } from '../../components/cards/card/card';
 
 @Component({
-  imports: [RouterLink],
+  imports: [Card, RouterLink],
   selector: 'app-carrello',
   styleUrl: './carrello.css',
   templateUrl: './carrello.html',

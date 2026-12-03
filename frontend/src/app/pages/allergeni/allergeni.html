@@ -1,5 +1,6 @@
-<section class="pagina-allergeni">
-  <h1>Gestione allergeni</h1>
-  <p>Visualizza, aggiungi, modifica o elimina gli allergeni.</p>
-  <app-gestione-allergeni />
-</section>
+<app-card titolo = "Allergeni">
+  @for(allergene of allergeni(); track allergene.id){
+    <app-allergene-list 
+    [allergene]= "allergene" />
+  }
+  </app-card>

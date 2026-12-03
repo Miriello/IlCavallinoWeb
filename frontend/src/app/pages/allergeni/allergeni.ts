@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
-import { GestioneAllergeni } from '../../components/gestione-allergeni/gestione-allergeni';
+import { Card } from '../../components/cards/card/card';
 
 @Component({
-  imports: [GestioneAllergeni],
-  selector: 'app-allergeni',
+  imports: [Card,],
+  selector: 'app-allergeni-page',
   styleUrl: './allergeni.css',
   templateUrl: './allergeni.html',
 })

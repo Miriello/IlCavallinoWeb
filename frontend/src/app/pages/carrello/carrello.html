@@ -1,3 +1,9 @@
-<section class="carrello-utente">
-  <h1>Riepilogo Carrello</h1>
-</section>
+<app-card titolo = "Riepilogo carrello">
+  @for(riga of carrello(); track riga.prodottoDTO.id){
+    <app-prodotto-list 
+    [prodotto]="riga.prodottoDTO"
+    [quantita]="riga.unita"
+    [prezzoUnitario]="riga.prezzo" 
+    />
+  }
+  </app-card>

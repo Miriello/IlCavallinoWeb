@@ -24,4 +24,8 @@ export class CarrelloService {
     eliminaProdottoDalCarrello(id:number):Observable<Carrello>{
         return this.http.delete<Carrello>(`${this.apiUrl}/elimina/${id}`);
     }
+    
+    modificaCarello(idProdotto:number, aumento:boolean):Observable<Carrello>{
+        return this.http.put<Carrello>(this.apiUrl,null,{params: {idProdotto, aumento}});
+    }
 }

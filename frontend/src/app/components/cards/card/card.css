@@ -1,0 +1,13 @@
+.card {
+    background-color: var(--colore_backgroud_card);
+    border-radius: var(--raggio_card);
+    padding: var(--padding_card);
+
+    border: var(--spessore_bordo)
+            var(--stile_bordo)
+            var(--colore_bordo);
+    
+    display: flex;
+    flex-direction: column;
+    gap: var(--distanza_tra_elementi);
+}
