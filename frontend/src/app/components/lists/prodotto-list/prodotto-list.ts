@@ -11,7 +11,7 @@ import { Prodotto } from '../../../models/prodotto';
 export class ProdottoList {
   private readonly prodottoService = inject(ProdottoService);
   prodotto = input.required<Prodotto>();
-  modalita = input<'gestione'|'associazione'|'lettura'>;
+  modalita = input.required<'gestione'|'associazione'|'lettura'>;
   aggiungi = output<Prodotto>();
   rimuovi = output<Prodotto>();
   modifica = output<Prodotto>();

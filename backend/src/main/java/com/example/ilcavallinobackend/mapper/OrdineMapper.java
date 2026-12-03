@@ -10,6 +10,7 @@ public class OrdineMapper {
         ordineDTO.setUsername(ordine.getUtente().getUsername());
         ordineDTO.setData(ordine.getData());
         ordineDTO.setCarrelloDTO(CarrelloMapper.toDTO(ordine.getCarrello()));
+        ordineDTO.setTotale(ordine.getTotale());
         return ordineDTO;
     }
 }

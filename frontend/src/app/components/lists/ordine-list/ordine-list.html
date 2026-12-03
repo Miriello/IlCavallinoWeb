@@ -1,1 +1,16 @@
-<p>ordine-list works!</p>
+<div class = "riga">
+    @switch(modalita()){
+        @case("admin"){
+            <p>{{ordine().id }}</p>
+            <p>{{ordine().username }}</p>
+            <p> {{ordine().data }}</p>
+            <p>{{ordine().totale}}</p>
+
+        }
+        @case('user'){
+            <p>{{ordine().id }}</p>
+            <p> {{ordine().data }}</p>
+            <strong>{{ordine().totale| currency:'EUR'}}</strong>
+        }
+    }
+</div>

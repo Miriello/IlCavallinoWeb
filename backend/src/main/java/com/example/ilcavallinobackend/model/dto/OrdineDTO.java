@@ -7,6 +7,7 @@ public class OrdineDTO {
     private String username;
     private LocalDate data;
     private CarrelloDTO carrelloDTO;
+    private double totale;
 
     public OrdineDTO(){
 
@@ -37,6 +38,14 @@ public class OrdineDTO {
 
     public LocalDate getData() {
         return data;
+    }
+
+    public double getTotale(){
+        return totale;
+    }
+
+    public void setTotale(double totale){
+        this.totale=totale;
     }
 
     public void setData(LocalDate data) {

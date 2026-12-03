@@ -2,7 +2,6 @@
     <div class="informazioni">
         <strong> {{ prodotto().nome }} </strong>
         <strong> {{prodotto().prezzo }} </strong>
-
         
     </div>
     <div class="azioni">
@@ -15,7 +14,7 @@
                 <button type="button" (click) = "aggiungi.emit(prodotto())"> Aggiungi </button>
                 <button type="button" (click) = "rimuovi.emit(prodotto())"> Rimuovi</button>
             }
-            @case('lettura'){
+            @case("lettura"){
                 <span> {{ prodotto().quantita }}</span>
                 <button type="button" (click) = "aggiungi.emit(prodotto())"> Aggiungi </button>
                 <button type="button" (click) = "rimuovi.emit(prodotto())"> Rimuovi</button>
