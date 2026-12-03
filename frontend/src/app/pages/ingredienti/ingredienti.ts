@@ -21,7 +21,21 @@ export class Ingredienti implements OnInit{
   ingredienti = signal<Ingrediente[]>([]);
   allergeni = signal<Allergene[]>([]);
 
+  caricaIngredienti():void{
+    this.IngredienteService.getIngredienti().subscribe({
+      next: (risposta) => {
+        this.ingredienti.set(risposta);
+      }
+    })
+  }
 
+  caricaAllergeni(): void{
+    this.AllergeneService.getAllergeni().subscribe({
+      next: (risposta) => {
+        this.allergeni.set(risposta);
+      }
+    })
+  }
 
   ngOnInit(): void {
     this.caricaIngredienti();

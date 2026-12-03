@@ -1,6 +1,6 @@
 <div class = "riga">
     <div class="informazioni">
-        <strong> {{ ingrediente.nome() }} </strong>
+        <strong> {{ ingrediente().nome }} </strong>
         <p> Allergeni: 
             @for (allergene of ingrediente().allergeni; track allergene.id){
                 {{ allergene.nome }}
