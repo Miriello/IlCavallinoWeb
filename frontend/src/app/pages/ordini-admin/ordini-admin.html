@@ -1,4 +1,7 @@
-<section class="pagina-ordiniAdmin">
-  <h1>Storico delle Ordinazioni</h1>
-  <app-gestione-ordini/>
-</section>
+<app-card titolo = "Pagina Ordini">
+  @for(ordine of Ordini(); track ordine.id){
+    <app-ordine-list [ordine] ="ordine">
+      
+    </app-ordine-list>
+  }
+</app-card>

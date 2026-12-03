@@ -1,9 +1,16 @@
 <div class = "riga">
     <span> {{ allergene().nome }}</span>
     <div class="azioni">
-        <button type = "button" (click) = "aggiungi.emit(allergene())"> Aggiungi </button>
-        <button type = "button" (click) = "rimuovi.emit(allergene())"> Rimuovi </button>
-        <button type = "button" (click) = "modifica.emit(allergene())"> Modifica  </button>
-        <button type = "button" (click) = "elimina.emit(allergene())"> Elimina </button>
+        @switch (modalita()) {
+            @case('gestione'){
+                <button type = "button" (click) = "modifica.emit(allergene())"> ✏️  </button>
+                <button type = "button" (click) = "elimina.emit(allergene().id)"> 🗑️ </button>      
+            }
+            @case('associazione'){
+                <button type = "button" (click) = "aggiungi.emit(allergene())"> + </button>
+                <button type = "button" (click) = "rimuovi.emit(allergene())"> - </button>
+            }
+        }
+        
     </div>
 </div>

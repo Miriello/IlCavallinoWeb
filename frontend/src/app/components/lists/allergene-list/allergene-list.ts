@@ -9,9 +9,9 @@ import { Allergene } from '../../../models/allergene';
 })
 export class AllergeneList {
   allergene = input.required<Allergene>();
-
+  modalita = input<'gestione'|'associazione'|'lettura'>;
   aggiungi = output<Allergene>();
   rimuovi = output<Allergene>();
-  elimina = output<number>;
   modifica = output<Allergene>();
+  elimina = output<number>();
 }

@@ -9,6 +9,10 @@ import { Ingrediente } from '../../../models/ingrediente';
 })
 export class IngredienteList {
   ingrediente = input.required<Ingrediente>();
+  modalita = input<'gestione'|'associazione'|'lettura'>;
   aggiungi = output<Ingrediente>();
   rimuovi = output<Ingrediente>();
+  modifica = output<Ingrediente>();
+  elimina= output<number>();
+
 }

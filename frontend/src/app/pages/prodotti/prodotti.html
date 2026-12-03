@@ -1,4 +1,7 @@
-<section class="pagina-prodotti">
-  <h1>Gestione Prodotti</h1>
-  <app-gestione-prodotti/>
-</section>
+<app-card titolo = "Pagina prodotti">
+  @for(prodotto of prodotti(); track prodotto.id){
+    <app-prodotto-list [prodotto] ="prodotto"
+    (modifica)="modificaProdotto($event)"
+    (rimuovi)="rimuoviProdotto(idProdotto)"/>
+  }
+</app-card>

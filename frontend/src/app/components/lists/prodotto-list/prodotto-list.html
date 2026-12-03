@@ -1,1 +1,28 @@
-<p>prodotto-list works!</p>
+<div class = "riga">
+    <div class="informazioni">
+        <strong> {{ prodotto().nome }} </strong>
+        <strong> {{prodotto().prezzo }} </strong>
+
+        
+    </div>
+    <div class="azioni">
+        @switch (modalita()) {
+            @case('gestione'){
+                <button type="button" (click) = "modifica.emit(prodotto())"> modifica </button>
+                <button type="button" (click) = "elimina.emit(prodotto().id)"> elimina </button>
+            }
+            @case('associazione'){
+                <button type="button" (click) = "aggiungi.emit(prodotto())"> Aggiungi </button>
+                <button type="button" (click) = "rimuovi.emit(prodotto())"> Rimuovi</button>
+            }
+            @case('lettura'){
+                <span> {{ prodotto().quantita }}</span>
+                <button type="button" (click) = "aggiungi.emit(prodotto())"> Aggiungi </button>
+                <button type="button" (click) = "rimuovi.emit(prodotto())"> Rimuovi</button>
+            }
+        }
+        
+        
+    </div> 
+</div>
+

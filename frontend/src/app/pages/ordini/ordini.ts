@@ -2,6 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { OrdiniComponent } from '../../components/ordini-component/ordini-component';
 import { OrdineService } from '../../services/ordine';
 import { Ordine } from '../../models/ordine';
+import { Observable } from 'rxjs';
 
 @Component({
   imports: [OrdiniComponent],
@@ -14,7 +15,11 @@ export class Ordini {
 
   ordini= signal<Ordine[]>([]);
 
+  caricaMieiOrdini():Observable<Ordine>{
+    this.ordiniService.getMieiOrdini();
+  }
+  
   ngOnInit(): void {
-    this.ordiniService.getMieiOrdini;
+    this.caricaMieiOrdini();
   }
 }

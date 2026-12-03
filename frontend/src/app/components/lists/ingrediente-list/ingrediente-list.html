@@ -8,9 +8,17 @@
         </p>
     </div>
     <div class="azioni">
-        <button type="button" (click) = "aggiungi.emit(ingrediente())"> + </button>
-        <button type="button" (click) = "rimuovi.emit(ingrediente())"> - </button>
-        <button type="button" (click) = "modifica.emit(ingrediente())"> modifica </button>
-        <button type="button" (click) = "elimina.emit(ingrediente())"> elimina </button>
+        @switch (modalita()) {
+            @case('gestione'){
+                <button type="button" (click) = "modifica.emit(ingrediente())"> modifica </button>
+                <button type="button" (click) = "elimina.emit(ingrediente().id)"> elimina </button>
+            }
+            @case('associazione'){
+                <button type="button" (click) = "aggiungi.emit(ingrediente())"> + </button>
+                <button type="button" (click) = "rimuovi.emit(ingrediente())"> - </button>
+            }
+        }
+        
+        
     </div> 
 </div>
