@@ -1,10 +1,31 @@
-import { Component } from '@angular/core';
-import { GestioneIngredienti } from '../../components/gestione-ingredienti/gestione-ingredienti';
+import { Component, inject, OnInit, signal } from '@angular/core';
+import { AllergeneList } from '../../components/lists/allergene-list/allergene-list';
+import { Card } from '../../components/cards/card/card';
+import { IngredienteList } from '../../components/lists/ingrediente-list/ingrediente-list';
+import { FormsModule } from '@angular/forms';
+import { IngredienteService } from '../../services/ingrediente';
+import { AllergeneService } from '../../services/allergene';
+import { Ingrediente } from '../../models/ingrediente';
+import { Allergene } from '../../models/allergene';
 
 @Component({
-  imports: [GestioneIngredienti],
+  imports: [Card, IngredienteList,AllergeneList, FormsModule],
   selector: 'app-ingredienti',
   styleUrl: './ingredienti.css',
   templateUrl: './ingredienti.html',
 })
-export class Ingredienti {}
+export class Ingredienti implements OnInit{
+  private readonly IngredienteService = inject(IngredienteService);
+  private readonly AllergeneService = inject(AllergeneService)
+
+  ingredienti = signal<Ingrediente[]>([]);
+  allergeni = signal<Allergene[]>([]);
+
+
+
+  ngOnInit(): void {
+    this.caricaIngredienti();
+    this.caricaAllergeni();
+  }
+  
+}

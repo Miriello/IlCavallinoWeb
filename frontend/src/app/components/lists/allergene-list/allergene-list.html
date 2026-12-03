@@ -1,1 +1,7 @@
-<p>allergene-list works!</p>
+<div class = "riga">
+    <span> {{ allergene().nome }}</span>
+    <div class="azioni">
+        <button type = "button" (click) = "aggiungi.emit(allergene())"> Aggiungi </button>
+        <button type = "button" (click) = "rimuovi.emit(allergene())"> Rimuovi </button>
+    </div>
+</div>

@@ -1,5 +1,3 @@
-<section class="pagina-ingredienti">
-  <h1>Gestione Ingredienti</h1>
-  <p>Visualizza, aggiungi, modifica o elimina gli ingredienti.</p>
-  <app-gestione-ingredienti/>
-</section>
+<app-card titolo = "Pagina ingredienti">
+  @for(ingrediente of ingredienti(); track ingredienti.id();)
+</app-card>

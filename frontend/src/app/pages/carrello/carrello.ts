@@ -6,9 +6,10 @@ import { inject } from '@angular/core';
 import { signal } from '@angular/core';
 import { RigaCarrello } from '../../models/rigaCarrello';
 import { Card } from '../../components/cards/card/card';
+import { ProdottoList } from '../../components/lists/prodotto-list/prodotto-list';
 
 @Component({
-  imports: [Card, RouterLink],
+  imports: [Card, ProdottoList, RouterLink],
   selector: 'app-carrello',
   styleUrl: './carrello.css',
   templateUrl: './carrello.html',

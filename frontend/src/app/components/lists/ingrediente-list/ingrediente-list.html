@@ -1,1 +1,14 @@
-<p>ingrediente-list works!</p>
+<div class = "riga">
+    <div class="informazioni">
+        <strong> {{ ingrediente.nome() }} </strong>
+        <p> Allergeni: 
+            @for (allergene of ingrediente().allergeni; track allergene.id){
+                {{ allergene.nome }}
+            }
+        </p>
+    </div>
+    <div class="azioni">
+        <button type="button" (click) = "aggiungi.emit(ingrediente())"> + </button>
+        <button type="button" (click) = "rimuovi.emit(ingrediente())"> - </button>
+    </div> 
+</div>

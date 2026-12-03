@@ -1,8 +1,8 @@
 import { Component } from '@angular/core';
-import { GestioneProdotti } from '../../components/gestione-prodotti/gestione-prodotti';
+import { IngredienteList } from '../../components/lists/ingrediente-list/ingrediente-list';
 
 @Component({
-  imports: [GestioneProdotti],
+  imports: [IngredienteList],
   selector: 'app-prodotti',
   styleUrl: './prodotti.css',
   templateUrl: './prodotti.html',

@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, input, output } from '@angular/core';
+import { Allergene } from '../../../models/allergene';
 
 @Component({
   imports: [],
@@ -6,4 +7,8 @@ import { Component } from '@angular/core';
   styleUrl: './allergene-list.css',
   templateUrl: './allergene-list.html',
 })
-export class AllergeneList {}
+export class AllergeneList {
+  allergene = input.required<Allergene>();
+  aggiungi = output<Allergene>();
+  rimuovi = output<Allergene>();
+}
