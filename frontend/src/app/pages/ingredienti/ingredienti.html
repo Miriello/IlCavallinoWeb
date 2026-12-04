@@ -1,14 +1,36 @@
 <div class="Gestione Ingredienti">
   <app-card titolo= "Aggiungi Ingrediente">
-      <form>
-        <label for="nome">
-          Nome Ingrediente: 
-        </label>
+      <form (ngSubmit) = "salvaIngrediente()">
+        <label for="nome">Nome Ingrediente: </label>
         <input 
-        id="nome"/>
+        id="nome"
+        name="nome"
+        type="text"
+        [(ngModel)]="nome"
+        required=""/>
         <button type="inserisci" (click)="salvaIngrediente()"> Salva </button>
         <button type= "reset" (click)="resetForm()"> Reset </button>
       </form>
+  </app-card>
+  <app-card titolo="Allergeni associati">
+    @for(allergene of allergeniSelezionati(); track allergene.id){
+      <app-allergene-list 
+      [allergene]="allergene"
+      modalita="associazione"
+      (aggiungi)="aggiungiAllergene($event)"
+      (rimuovi)="rimuoviAllergene($event)"/>
+    } @empty {
+      <h3>Nessun allergene selezionato</h3>
+    }
+  </app-card>
+  <app-card titolo = "Lista Allergeni ">
+    @for(allergene of allergeni(); track allergene.id){
+      <app-allergene-list 
+      [allergene]= "allergene" 
+      (aggiungi)="aggiungiAllergene($event)"
+      (rimuovi)="rimuoviAllergene($event)"
+      modalita="associazione"/>
+    }
   </app-card>
   <app-card titolo = "Ingredienti Presenti">
     @for(ingrediente of ingredienti(); track ingrediente.id){
@@ -17,17 +39,6 @@
       (modifica)="selezionaIngrediente($event)"
       (elimina)="eliminaIngrediente($event)"
       modalita="gestione"/>
-
-    }
-  </app-card>
-  
-  <app-card titolo = "Allergeni presenti ">
-    @for(allergene of allergeni(); track allergene.id){
-      <app-allergene-list 
-      [allergene]= "allergene" 
-      (aggiungi)=""
-      (rimuovi)="rimuoviAllergene()"
-      modalita="associazione"/>
     }
   </app-card>
 </div>

@@ -56,7 +56,7 @@ export class Allergeni {
   salvaAllergene():void{
     this.errore='';
 
-    if(this.nome == null ){
+    if(this.nome == '' ){
       this.errore="Inserisci il nome dell'allergene!";
       return ;
     }

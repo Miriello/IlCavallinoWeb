@@ -7,7 +7,6 @@ import { IngredienteService } from '../../services/ingrediente';
 import { AllergeneService } from '../../services/allergene';
 import { Ingrediente } from '../../models/ingrediente';
 import { Allergene } from '../../models/allergene';
-import { Observable } from 'rxjs';
 
 @Component({
   imports: [Card, IngredienteList,AllergeneList, FormsModule],
@@ -20,10 +19,13 @@ export class Ingredienti implements OnInit{
   private readonly AllergeneService = inject(AllergeneService)
 
   ingredienti = signal<Ingrediente[]>([]);
-  ingrediente = null;
+  idIngrediente: number | null=null ;
   nome='';
-  allergeniSelezionati=null;
+  scadenza='';
+  errore='';
+
   allergeni = signal<Allergene[]>([]);
+  allergeniSelezionati=signal<Allergene[]>([]);
 
   caricaIngredienti():void{
     this.IngredienteService.getIngredienti().subscribe({
@@ -45,16 +47,40 @@ export class Ingredienti implements OnInit{
     this.IngredienteService.creaIngrediente(ingrediente).subscribe({
       next: () => {
         this.resetForm(); 
-        this.caricaIngredienti;
+        this.caricaIngredienti();
       }
     })
   }
 
-  modificaIngrediente(idIngrediente:number, ingrediente:Ingrediente): Observable<Ingrediente>{
-    this.IngredienteService.modificaIngrediente(idIngrediente,ingrediente);
+  salvaIngrediente():void{
+    if(this.nome==''){
+      this.errore="Inserisci il nome dell'ingrediente";
+      return;
+    }
+    const ingrediente: Ingrediente = {
+      id: this.idIngrediente ?? 0,
+      nome: this.nome,
+      allergeni: this.allergeniSelezionati()
+    };
+
+    if(this.idIngrediente!=null){
+      this.modificaIngrediente(this.idIngrediente,ingrediente);
+    } else {
+      this.creaIngrediente(ingrediente);
+    }
+
   }
 
-  rimuoviIngrediente(idIngrediente:number):void{
+  modificaIngrediente(idIngrediente:number, ingrediente:Ingrediente): void{
+    this.IngredienteService.modificaIngrediente(idIngrediente,ingrediente).subscribe({
+      next: () =>  {
+        this.resetForm();
+        this.caricaIngredienti();
+      }
+    })
+  }
+
+  eliminaIngrediente(idIngrediente:number):void{
     this.IngredienteService.eliminaIngrediente(idIngrediente).subscribe({
       next: ()=> {
         this.resetForm;
@@ -64,12 +90,26 @@ export class Ingredienti implements OnInit{
   }
 
   selezionaIngrediente(ingrediente:Ingrediente):void{
-    this.ingrediente=ingrediente;
+    this.idIngrediente=ingrediente.id;
+    this.nome=ingrediente.nome;
+    this.allergeniSelezionati.set(ingrediente.allergeni);
+  }
+
+  aggiungiAllergene(allergene:Allergene):void{
+    if(!this.allergeniSelezionati().some(a=>a.id==allergene.id)){
+      this.allergeniSelezionati.update(elenco=> [...elenco,allergene]);
+    }
+  }
+
+  rimuoviAllergene(allergene:Allergene):void{
+    this.allergeniSelezionati.update(elenco => elenco.filter(a => a.id !== allergene.id));
   }
 
   resetForm():void{
-    this.ingrediente=null;
-    this.allergeniSelezionati=null;
+    this.idIngrediente=null;
+    this.nome='';
+    this.scadenza='';
+    this.allergeniSelezionati.set([]);
   }
 
   ngOnInit(): void {
