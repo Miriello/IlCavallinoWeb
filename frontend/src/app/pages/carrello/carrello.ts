@@ -1,7 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CarrelloService } from '../../services/carrello';
-import { OrdineService } from '../../services/ordine';
 import { inject } from '@angular/core';
 import { signal } from '@angular/core';
 import { RigaCarrello } from '../../models/rigaCarrello';
@@ -16,8 +15,8 @@ import { ProdottoList } from '../../components/lists/prodotto-list/prodotto-list
 })
 export class Carrello {
   private carrelloService = inject(CarrelloService);
-  private ordineService = inject(OrdineService);
   carrello = signal<RigaCarrello[]>([]);
+
 
   
  ngOnInit(): void {

@@ -6,6 +6,18 @@
         Nome Prodotto: 
       </label>
       <input nome="nome" />
+      <label for="categoria">Categoria prodotto:</label>
+      <select
+          id="categoria"
+          name="categoria"
+          [(ngModel)]="categoriaProdotto"
+          required>
+          @for(categoria of categorie; track categoria){
+              <option [ngValue]="categoria">
+                  {{ categoria }}
+              </option>
+             }
+      </select>
       <button type="inserisci" (click)="salvaProdotto()"> Salva </button>
       <button type="reset" (click)="resetForm()"> Reset </button>
     </form>

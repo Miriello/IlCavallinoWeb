@@ -3,7 +3,7 @@ import { IngredienteList } from '../../components/lists/ingrediente-list/ingredi
 import { ProdottoList } from '../../components/lists/prodotto-list/prodotto-list';
 import { IngredienteService } from '../../services/ingrediente';
 import { ProdottoService } from '../../services/prodotto';
-import { Prodotto } from '../../models/prodotto';
+import { CategoriaProdotto, Prodotto } from '../../models/prodotto';
 import { Ingrediente } from '../../models/ingrediente';
 import { Card } from '../../components/cards/card/card';
 
@@ -23,7 +23,8 @@ export class Prodotti {
   errore='';
   idProdotto: number | null=null;
   nome='';
-  categoriaProdotto='';
+  categorie = Object.values(CategoriaProdotto);
+  categoriaProdotto: CategoriaProdotto | null=null;
   descrizione='';
   prezzo=0;
   urlImg='';
@@ -47,10 +48,13 @@ export class Prodotti {
 
   creaProdotto(prodotto:Prodotto):void{
     this.ProdottoService.creaProdotto(prodotto).subscribe({
-      next:()=> {}
+      next:()=> {
+        this.resetForm();
+        this.ingredientiSelezionati.set([]);
+      }
     })
   }
-  
+
 //ingredienti in questo caso non è il signal della page ma il campo del prodotto
   aggiungiIngrediente(ingrediente:Ingrediente):void{
     if(!this.ingredientiSelezionati().some(i=>i.id==ingrediente.id)){
@@ -74,28 +78,33 @@ export class Prodotti {
 
   modificaProdotto(idProdotto:number, prodotto:Prodotto):void{
     this.ProdottoService.modificaProdotto(idProdotto,prodotto).subscribe({
-      next:()=> {}
+      next:()=> {
+        this.resetForm();
+        this.ingredientiSelezionati
+      }
     })
   }
 
   eliminaProdotto(idProdotto:number):void{
     this.ProdottoService.eliminaProdotto(idProdotto).subscribe({
-      next:()=> {}
+      next:()=> {
+        this.caricaProdotti();
+      }
     })
   }
 
   salvaProdotto():void{
     this.errore='';
-    if(this.nome=''){
+    if(this.nome==''){
       this.errore='Inserisci il nome del prodotto';
       return;
     }
-    if(this.categoriaProdotto==''){
+    if(this.categoriaProdotto==null){
       this.errore='Associa al prodotto la sua categoria';
     }
 
     const prodotto:Prodotto = {
-      idProdotto:this.idProdotto,
+      idProdotto :this.idProdotto,
       nome:this.nome,
       categoriaProdotto: this.categoriaProdotto,
       descrizione: this.descrizione,
@@ -115,7 +124,7 @@ export class Prodotti {
   resetForm():void{
     this.idProdotto=null;
     this.nome='';
-    this.categoriaProdotto='';
+    this.categoriaProdotto=null;
     this.descrizione='';
     this.prezzo=0.00;
     this.ingredientiSelezionati.set([]);
