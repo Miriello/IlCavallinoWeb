@@ -1,23 +1,23 @@
 <div class = "riga">
     <div class="informazioni">
         <strong> {{ prodotto().nome }} </strong>
-        <strong> {{prodotto().prezzo }} </strong>
         
     </div>
     <div class="azioni">
         @switch (modalita()) {
             @case('gestione'){
-                <button type="button" (click) = "modifica.emit(prodotto())"> modifica </button>
-                <button type="button" (click) = "elimina.emit(prodotto().id)"> elimina </button>
+                <strong> {{prodotto().prezzo }} </strong>
+                <button type="button" (click) = "modifica.emit(prodotto())"> Modifica </button>
+                <button type="button" (click) = "elimina.emit(prodotto().id)"> Elimina </button>
             }
-            @case('associazione'){
+            @case('carrello'){
                 <button type="button" (click) = "aggiungi.emit(prodotto())"> Aggiungi </button>
+                <strong> {{ quantita() }}</strong>
                 <button type="button" (click) = "rimuovi.emit(prodotto())"> Rimuovi</button>
             }
-            @case("lettura"){
-                <span> {{ prodotto().quantita }}</span>
-                <button type="button" (click) = "aggiungi.emit(prodotto())"> Aggiungi </button>
-                <button type="button" (click) = "rimuovi.emit(prodotto())"> Rimuovi</button>
+            @case("ordine"){
+                <span> {{ quantita() }}</span>
+                <strong> {{prodotto().prezzo * quantita() | currency:'EUR' }} </strong>
             }
         }
         

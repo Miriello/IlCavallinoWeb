@@ -1,7 +1,10 @@
 <app-card titolo = "Pagina Ordini">
-  @for(ordine of Ordini(); track ordine.id){
-    <app-ordine-list [ordine] ="ordine">
-      
-    </app-ordine-list>
-  }
+    @for(ordine of ordini(); track ordine.id){
+    <app-ordine-list 
+    [ordine]="ordine"
+    modalita="admin"
+    />
+    } @empty {
+    <p>Nessun ordine presente! </p>
+    }
 </app-card>

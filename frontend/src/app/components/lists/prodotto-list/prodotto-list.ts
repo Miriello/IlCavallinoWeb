@@ -1,17 +1,18 @@
 import { Component, inject, input, output } from '@angular/core';
-import { ProdottoService } from '../../../services/prodotto';
 import { Prodotto } from '../../../models/prodotto';
+import { CurrencyPipe } from '@angular/common';
 
 @Component({
-  imports: [],
+  imports: [CurrencyPipe],
   selector: 'app-prodotto-list',
   styleUrl: './prodotto-list.css',
   templateUrl: './prodotto-list.html',
 })
 export class ProdottoList {
-  private readonly prodottoService = inject(ProdottoService);
+  quantita = input<number>(1);
   prodotto = input.required<Prodotto>();
-  modalita = input.required<'gestione'|'associazione'|'lettura'>;
+  prezzo = input<number>();
+  modalita = input.required<'gestione'|'carrello'|'ordine'>();
   aggiungi = output<Prodotto>();
   rimuovi = output<Prodotto>();
   modifica = output<Prodotto>();

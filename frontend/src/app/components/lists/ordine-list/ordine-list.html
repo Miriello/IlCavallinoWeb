@@ -4,13 +4,24 @@
             <p>{{ordine().id }}</p>
             <p>{{ordine().username }}</p>
             <p> {{ordine().data }}</p>
-            <p>{{ordine().totale}}</p>
+            <strong>{{ordine().totale}}</strong>
+            <button type="button" (click) = "mostraDettagli = !mostraDettagli"> Dettagli </button>
 
         }
         @case('user'){
             <p>{{ordine().id }}</p>
             <p> {{ordine().data }}</p>
             <strong>{{ordine().totale| currency:'EUR'}}</strong>
+            <button type="button" (click) = "mostraDettagli = !mostraDettagli"> Dettagli </button>
         }
     }
 </div>
+@if(mostraDettagli){
+    @for(riga of ordine().carrelloDTO.elenco; track riga.prodottoDTO.id){
+        <app-prodotto-list 
+        [prodotto] = "riga.prodottoDTO"
+        [quantita] ="riga.unita"
+        [prezzo]= "riga.prezzo"
+        modalita = "ordine"/>
+    }
+}

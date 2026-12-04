@@ -5,9 +5,10 @@ import { IngredienteService } from '../../services/ingrediente';
 import { ProdottoService } from '../../services/prodotto';
 import { Prodotto } from '../../models/prodotto';
 import { Ingrediente } from '../../models/ingrediente';
+import { Card } from '../../components/cards/card/card';
 
 @Component({
-  imports: [ProdottoList, IngredienteList],
+  imports: [Card, ProdottoList, IngredienteList],
   selector: 'app-prodotti',
   styleUrl: './prodotti.css',
   templateUrl: './prodotti.html',

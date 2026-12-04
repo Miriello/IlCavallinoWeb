@@ -1,12 +1,12 @@
 import { Component, inject, signal } from '@angular/core';
-import { OrdiniComponent } from '../../components/ordini-component/ordini-component';
 import { OrdineService } from '../../services/ordine';
 import { Ordine } from '../../models/ordine';
-import { Observable } from 'rxjs';
+import { Card } from '../../components/cards/card/card';
+import { OrdineList } from '../../components/lists/ordine-list/ordine-list';
 
 @Component({
-  imports: [OrdiniComponent],
-  selector: 'app-ordini',
+  imports: [Card, OrdineList],
+  selector: 'app-ordini-page',
   styleUrl: './ordini.css',
   templateUrl: './ordini.html',
 })
@@ -15,10 +15,10 @@ export class Ordini {
 
   ordini= signal<Ordine[]>([]);
 
-  caricaMieiOrdini():Observable<Ordine>{
+  caricaMieiOrdini():void{
     this.ordiniService.getMieiOrdini();
   }
-  
+
   ngOnInit(): void {
     this.caricaMieiOrdini();
   }

@@ -1,6 +1,10 @@
-<section class="pagina-miei-ordini">
-    <h1>
-        <app-ordini-component
-        [ordini]="ordini()"/>
-    </h1>
-</section>
+<app-card titolo ="Riepilogo ordini">
+    @for(ordine of ordini(); track ordine.id){
+    <app-ordine-list
+    [ordine]="ordine"
+    modalita="user"
+    />
+    } @empty {
+        <p> Nessun ordine presente </p>
+    }
+</app-card>
