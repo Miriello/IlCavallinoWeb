@@ -10,12 +10,31 @@
       <button type="reset" (click)="resetForm()"> Reset </button>
     </form>
   </app-card>
+  <app-card titolo="Ingredienti selezionati">
+    @for(ingrediente of ingredientiSelezionati(); track ingrediente.id){
+      <app-ingrediente-list
+      [ingrediente]="ingrediente"
+      modalita="associazione"
+      (aggiungi)="aggiungiIngrediente($event)"
+      (rimuovi)="rimuoviIngrediente($event)" />
+    }
+  </app-card>
+  <app-card titolo="Ingredienti disponibili">
+    @for(ingrediente of ingredienti(); track ingrediente.id){
+      <app-ingrediente-list
+      [ingrediente]="ingrediente"
+      modalita="associazione"
+      (aggiungi)="aggiungiIngrediente($event)"
+      (rimuovi)="rimuoviIngrediente($event)"/>
+    }
+  </app-card>
   <app-card titolo="Prodotti presenti">
     @for(prodotto of prodotti(); track prodotto.id){
       <app-prodotto-list 
       [prodotto] ="prodotto"
-      (modifica)="modificaProdotto($event)"
-      (rimuovi)="rimuoviProdotto(idProdotto)"/>
+      modalita="gestione"
+      (modifica)="selezionaProdotto($event)"
+      (elimina)="eliminaProdotto($event)"/>
     }
   </app-card>
 
