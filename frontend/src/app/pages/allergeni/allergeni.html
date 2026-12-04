@@ -1,20 +1,28 @@
 <div class = "Gestione allergeni">
   <app-card titolo= "Aggiungi Allergene">
-    <form>
+    <form (ngSubmit)="salvaAllergene()">
       <label for="nome">
         Nome allergene: 
       </label>
-      <input />
-      <button type="inserisci" (click)="salvaAllergene()"> Salva </button>
-      <button type= "reset" (click)="resetForm()"> Reset </button>
+      <input 
+      id="nome"
+      name="nome"
+      type="text"
+      [(ngModel)] = "nome"
+      required/>
+      <button type="submit"> Salva </button>
+      <button type= "button" (click)="resetForm()"> Reset </button>
     </form>
+    @if(errore){
+      <p>{{ errore }}</p>
+    }
   </app-card>
   <app-card titolo = "Allergeni presenti ">
   @for(allergene of allergeni(); track allergene.id){
     <app-allergene-list 
     [allergene]= "allergene" 
-    (modifica)="modificaAllergene()"
-    (elimina)="eliminaAllergene()"
+    (modifica)="selezionaAllergene($event)"
+    (elimina)="eliminaAllergene($event)"
     modalita="gestione"/>
   }
   </app-card>

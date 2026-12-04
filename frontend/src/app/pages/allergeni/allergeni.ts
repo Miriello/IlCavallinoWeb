@@ -27,12 +27,25 @@ export class Allergeni {
 
   }
 
-  modificaAllergene(idAllergene:number , allergene:Allergene):void{
-    this.allergeneService.modificaAllergene;
+  creaAllergene(allergene:Allergene):void{
+    this.allergeneService.creaAllergene(allergene).subscribe({
+      next:()=>{
+        this.resetForm();
+        this.caricaAllergeni();
+      } 
+    })
   }
 
-  rimuoviAllergene(idAllergene:number):void{
-    this.allergeneService.eliminaAllergene(idAllergene);
+  modificaAllergene(idAllergene:number , allergene:Allergene):void{
+    this.allergeneService.modificaAllergene(idAllergene,allergene).subscribe({
+      next:()=> {this.resetForm(); this.caricaAllergeni()}
+    });
+  }
+
+  eliminaAllergene(idAllergene:number):void{
+    this.allergeneService.eliminaAllergene(idAllergene).subscribe({
+      next: () => {this.caricaAllergeni()}
+    })
   }
 
   selezionaAllergene(allergene:Allergene):void{
@@ -55,11 +68,9 @@ export class Allergeni {
 
     if (this.idAllergene!= null){
       this.modificaAllergene(this.idAllergene, allergene);
-      this.resetForm();
-    } else {
-      this.allergeneService.creaAllergene(allergene);
-      this.resetForm();
-    }
+       } else {
+      this.creaAllergene(allergene);
+      }
   }
 
   resetForm():void{

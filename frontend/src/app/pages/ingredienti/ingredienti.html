@@ -4,7 +4,8 @@
         <label for="nome">
           Nome Ingrediente: 
         </label>
-        <input />
+        <input 
+        id="nome"/>
         <button type="inserisci" (click)="salvaIngrediente()"> Salva </button>
         <button type= "reset" (click)="resetForm()"> Reset </button>
       </form>
@@ -13,8 +14,8 @@
     @for(ingrediente of ingredienti(); track ingrediente.id){
       <app-ingrediente-list 
       [ingrediente] ="ingrediente"
-      (modifica)="modificaIngrediente()"
-      (rimuovi)="rimuoviIngrediente()"
+      (modifica)="selezionaIngrediente($event)"
+      (elimina)="eliminaIngrediente($event)"
       modalita="gestione"/>
 
     }

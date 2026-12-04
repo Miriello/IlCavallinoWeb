@@ -20,6 +20,9 @@ export class Ingredienti implements OnInit{
   private readonly AllergeneService = inject(AllergeneService)
 
   ingredienti = signal<Ingrediente[]>([]);
+  ingrediente = null;
+  nome='';
+  allergeniSelezionati=null;
   allergeni = signal<Allergene[]>([]);
 
   caricaIngredienti():void{
@@ -38,12 +41,35 @@ export class Ingredienti implements OnInit{
     })
   }
 
+  creaIngrediente(ingrediente:Ingrediente):void{
+    this.IngredienteService.creaIngrediente(ingrediente).subscribe({
+      next: () => {
+        this.resetForm(); 
+        this.caricaIngredienti;
+      }
+    })
+  }
+
   modificaIngrediente(idIngrediente:number, ingrediente:Ingrediente): Observable<Ingrediente>{
     this.IngredienteService.modificaIngrediente(idIngrediente,ingrediente);
   }
 
   rimuoviIngrediente(idIngrediente:number):void{
-    this.IngredienteService.eliminaIngrediente(idIngrediente);
+    this.IngredienteService.eliminaIngrediente(idIngrediente).subscribe({
+      next: ()=> {
+        this.resetForm;
+        this.caricaIngredienti;
+      }
+    })
+  }
+
+  selezionaIngrediente(ingrediente:Ingrediente):void{
+    this.ingrediente=ingrediente;
+  }
+
+  resetForm():void{
+    this.ingrediente=null;
+    this.allergeniSelezionati=null;
   }
 
   ngOnInit(): void {
