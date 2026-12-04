@@ -6,9 +6,10 @@ import { ProdottoService } from '../../services/prodotto';
 import { CategoriaProdotto, Prodotto } from '../../models/prodotto';
 import { Ingrediente } from '../../models/ingrediente';
 import { Card } from '../../components/cards/card/card';
+import { FormsModule } from '@angular/forms';
 
 @Component({
-  imports: [Card, ProdottoList, IngredienteList],
+  imports: [Card, ProdottoList, IngredienteList, FormsModule],
   selector: 'app-prodotti',
   styleUrl: './prodotti.css',
   templateUrl: './prodotti.html',
@@ -50,7 +51,7 @@ export class Prodotti {
     this.ProdottoService.creaProdotto(prodotto).subscribe({
       next:()=> {
         this.resetForm();
-        this.ingredientiSelezionati.set([]);
+        this.caricaProdotti();
       }
     })
   }
@@ -80,7 +81,7 @@ export class Prodotti {
     this.ProdottoService.modificaProdotto(idProdotto,prodotto).subscribe({
       next:()=> {
         this.resetForm();
-        this.ingredientiSelezionati
+        this.caricaProdotti();
       }
     })
   }
@@ -101,10 +102,11 @@ export class Prodotti {
     }
     if(this.categoriaProdotto==null){
       this.errore='Associa al prodotto la sua categoria';
+      return;
     }
 
     const prodotto:Prodotto = {
-      idProdotto :this.idProdotto,
+      id :this.idProdotto ?? 0,
       nome:this.nome,
       categoriaProdotto: this.categoriaProdotto,
       descrizione: this.descrizione,
