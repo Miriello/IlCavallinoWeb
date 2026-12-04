@@ -16,7 +16,9 @@ export class Ordini {
   ordini= signal<Ordine[]>([]);
 
   caricaMieiOrdini():void{
-    this.ordiniService.getMieiOrdini();
+    this.ordiniService.getMieiOrdini().subscribe({
+      next:(risposta)=> this.ordini.set(risposta)
+    })
   }
 
   ngOnInit(): void {

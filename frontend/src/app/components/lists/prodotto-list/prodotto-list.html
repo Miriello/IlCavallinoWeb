@@ -17,7 +17,7 @@
             }
             @case("ordine"){
                 <span> {{ quantita() }}</span>
-                <strong> {{prodotto().prezzo * quantita() | currency:'EUR' }} </strong>
+                <strong> {{(prezzo() ?? prodotto().prezzo) * quantita() | currency:'EUR' }} </strong>
             }
         }
         

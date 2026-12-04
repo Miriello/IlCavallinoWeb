@@ -1,8 +1,22 @@
-<app-card titolo = "Pagina prodotti">
-  @for(prodotto of prodotti(); track prodotto.id){
-    <app-prodotto-list 
-    [prodotto] ="prodotto"
-    (modifica)="modificaProdotto($event)"
-    (rimuovi)="rimuoviProdotto(idProdotto)"/>
-  }
-</app-card>
+<div class="Gestione Prodotti">
+
+  <app-card titolo = "Aggiungi Prodotti">
+    <form>
+      <label for="nome">
+        Nome Prodotto: 
+      </label>
+      <input nome="nome" />
+      <button type="inserisci" (click)="salvaProdotto()"> Salva </button>
+      <button type="reset" (click)="resetForm()"> Reset </button>
+    </form>
+  </app-card>
+  <app-card titolo="Prodotti presenti">
+    @for(prodotto of prodotti(); track prodotto.id){
+      <app-prodotto-list 
+      [prodotto] ="prodotto"
+      (modifica)="modificaProdotto($event)"
+      (rimuovi)="rimuoviProdotto(idProdotto)"/>
+    }
+  </app-card>
+
+</div>

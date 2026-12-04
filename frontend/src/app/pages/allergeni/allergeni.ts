@@ -3,9 +3,11 @@ import { Card } from '../../components/cards/card/card';
 import { AllergeneList } from '../../components/lists/allergene-list/allergene-list';
 import { AllergeneService } from '../../services/allergene';
 import { Allergene } from '../../models/allergene';
+import { Observable } from 'rxjs';
+import { FormsModule } from '@angular/forms';
 
 @Component({
-  imports: [Card,AllergeneList],
+  imports: [Card,AllergeneList, FormsModule],
   selector: 'app-allergeni-page',
   styleUrl: './allergeni.css',
   templateUrl: './allergeni.html',
@@ -13,12 +15,14 @@ import { Allergene } from '../../models/allergene';
 export class Allergeni {
   private readonly allergeneService = inject(AllergeneService);
   allergeni = signal<Allergene[]>([]);
+  nome = '';
+  errore='';
+  idAllergene: number |null=null;
 
-  onInit():void{
+
+  caricaAllergeni():void{
     this.allergeneService.getAllergeni().subscribe({
-      next:(risposta) => {
-        this.allergeni.set(risposta);
-      }
+      next:(risposta) => this.allergeni.set(risposta)
     })
 
   }
@@ -29,6 +33,42 @@ export class Allergeni {
 
   rimuoviAllergene(idAllergene:number):void{
     this.allergeneService.eliminaAllergene(idAllergene);
+  }
+
+  selezionaAllergene(allergene:Allergene):void{
+    this.idAllergene=allergene.id;
+    this.nome=allergene.nome;
+  }
+
+  salvaAllergene():void{
+    this.errore='';
+
+    if(this.nome == null ){
+      this.errore="Inserisci il nome dell'allergene!";
+      return ;
+    }
+
+    const allergene: Allergene = {
+        id: this.idAllergene ?? 0,
+        nome: this.nome
+    };
+
+    if (this.idAllergene!= null){
+      this.modificaAllergene(this.idAllergene, allergene);
+      this.resetForm();
+    } else {
+      this.allergeneService.creaAllergene(allergene);
+      this.resetForm();
+    }
+  }
+
+  resetForm():void{
+    this.idAllergene= null;
+    this.nome='';
+  }
+
+  ngOnInit():void{
+    this.caricaAllergeni();
   }
 
 }

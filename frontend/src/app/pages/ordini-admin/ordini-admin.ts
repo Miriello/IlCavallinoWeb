@@ -13,8 +13,11 @@ import { Ordine } from '../../models/ordine';
 export class OrdiniAdmin {
   private readonly ordiniService = inject(OrdineService);
   ordini = signal<Ordine[]>([]);
+
   caricaOrdini():void{
-    this.ordiniService.getOrdini();
+    this.ordiniService.getOrdini().subscribe({
+      next:(risposta)=> this.ordini.set(risposta)
+    })
   }
   ngOnInit():void{
     this.caricaOrdini();

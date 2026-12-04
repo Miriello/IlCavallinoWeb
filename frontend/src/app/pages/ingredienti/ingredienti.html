@@ -1,7 +1,32 @@
-<app-card titolo = "Pagina ingredienti">
-  @for(ingrediente of ingredienti(); track ingrediente.id){
-    <app-ingrediente-list [ingrediente] ="ingrediente"
-    (modifica)="modificaIngrediente($event)"
-    (rimuovi)="rimuoviIngrediente($event)"/>
-  }
-</app-card>
+<div class="Gestione Ingredienti">
+  <app-card titolo= "Aggiungi Ingrediente">
+      <form>
+        <label for="nome">
+          Nome Ingrediente: 
+        </label>
+        <input />
+        <button type="inserisci" (click)="salvaIngrediente()"> Salva </button>
+        <button type= "reset" (click)="resetForm()"> Reset </button>
+      </form>
+  </app-card>
+  <app-card titolo = "Ingredienti Presenti">
+    @for(ingrediente of ingredienti(); track ingrediente.id){
+      <app-ingrediente-list 
+      [ingrediente] ="ingrediente"
+      (modifica)="modificaIngrediente()"
+      (rimuovi)="rimuoviIngrediente()"
+      modalita="gestione"/>
+
+    }
+  </app-card>
+  
+  <app-card titolo = "Allergeni presenti ">
+    @for(allergene of allergeni(); track allergene.id){
+      <app-allergene-list 
+      [allergene]= "allergene" 
+      (aggiungi)=""
+      (rimuovi)="rimuoviAllergene()"
+      modalita="associazione"/>
+    }
+  </app-card>
+</div>
