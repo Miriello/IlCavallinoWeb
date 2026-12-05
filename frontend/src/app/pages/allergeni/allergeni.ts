@@ -22,7 +22,10 @@ export class Allergeni {
 
   caricaAllergeni():void{
     this.allergeneService.getAllergeni().subscribe({
-      next:(risposta) => this.allergeni.set(risposta)
+      next:(risposta) => {this.allergeni.set(risposta)
+        console.log("Allergeni caricati con successo")
+      },
+      error: () => console.log("Errore nel caricamento degli allergeni")
     })
 
   }
@@ -32,19 +35,27 @@ export class Allergeni {
       next:()=>{
         this.resetForm();
         this.caricaAllergeni();
-      } 
+        console.log("Allergene creato con successo")
+      },
+      error:() => console.log("Errore nella creazione dell'allergene")
     })
   }
 
   modificaAllergene(idAllergene:number , allergene:Allergene):void{
     this.allergeneService.modificaAllergene(idAllergene,allergene).subscribe({
-      next:()=> {this.resetForm(); this.caricaAllergeni()}
+      next:()=> {this.resetForm(); this.caricaAllergeni()
+        console.log("Allergene modificato con successo")
+      },
+      error: () => console.log("Errore nella modifica dell'allergene")
     });
   }
 
   eliminaAllergene(idAllergene:number):void{
     this.allergeneService.eliminaAllergene(idAllergene).subscribe({
-      next: () => {this.caricaAllergeni()}
+      next: () => {this.caricaAllergeni()
+        console.log("Allergene eliminato con successo")
+      },
+      error: () => console.log("Errore nell'eliminazione dell'allergene")
     })
   }
 
@@ -55,7 +66,6 @@ export class Allergeni {
 
   salvaAllergene():void{
     this.errore='';
-
     if(this.nome == '' ){
       this.errore="Inserisci il nome dell'allergene!";
       return ;

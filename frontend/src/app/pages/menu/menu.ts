@@ -41,13 +41,18 @@ ngOnInit(): void {
   aggiungiAlCarrello(idProdotto: number): void {
     if(!this.autenticazioneService.tokenValido()){
       this.router.navigate(['/login']);
+      return;
     } 
     if (this.autenticazioneService.statoCondiviso()?.ruolo == 'ADMIN') {
       this.router.navigate(['/dashboard']);
+      return;
     }
     this.carrelloService.aggiungiAlCarrello(idProdotto,1).subscribe({
-      next: () => console.log('Prodotto aggiunto al carrello'),
-      error: () => console.log("Errore nell'aggiunta del prodotto al carrello");
+      next: (risposta) => {
+        console.log('Prodotto aggiunto al carrello')
+        this.carrelloService.aggiornaCarrello(risposta);
+      },
+      error: () => console.log("Errore nell'aggiunta del prodotto al carrello")
     });
   }
 

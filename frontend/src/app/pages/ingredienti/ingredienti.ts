@@ -21,7 +21,6 @@ export class Ingredienti implements OnInit{
   ingredienti = signal<Ingrediente[]>([]);
   idIngrediente: number | null=null ;
   nome='';
-  scadenza='';
   errore='';
 
   allergeni = signal<Allergene[]>([]);
@@ -31,15 +30,18 @@ export class Ingredienti implements OnInit{
     this.IngredienteService.getIngredienti().subscribe({
       next: (risposta) => {
         this.ingredienti.set(risposta);
-      }
+        console.log("Ingredienti caricati con successo")
+      },
+      error: () => console.log("Errore nel caricamento degli ingredienti")
     })
   }
 
   caricaAllergeni(): void{
     this.AllergeneService.getAllergeni().subscribe({
-      next: (risposta) => {
-        this.allergeni.set(risposta);
-      }
+      next: (risposta) => {this.allergeni.set(risposta);
+        console.log("Allergeni caricati con successo")
+      },
+      error: () => console.log("Errore nel caricamento degli allergeni")
     })
   }
 
@@ -48,7 +50,9 @@ export class Ingredienti implements OnInit{
       next: () => {
         this.resetForm(); 
         this.caricaIngredienti();
-      }
+        console.log("Ingrediente creato con successo")
+      },
+      error: () => console.log("Errore nella creazione dell'ingrediente")
     })
   }
 
@@ -76,7 +80,9 @@ export class Ingredienti implements OnInit{
       next: () =>  {
         this.resetForm();
         this.caricaIngredienti();
-      }
+        console.log("Ingrediente modificato con successo")
+      },
+      error: () => console.log("Errore nella modifica dell'ingrediente")
     })
   }
 
@@ -85,7 +91,9 @@ export class Ingredienti implements OnInit{
       next: ()=> {
         this.resetForm;
         this.caricaIngredienti;
-      }
+        console.log("Ingrediente eliminato con successo")
+      },
+      error: () => console.log("Errore nell'eliminazione dell'ingrediente")
     })
   }
 
@@ -98,17 +106,18 @@ export class Ingredienti implements OnInit{
   aggiungiAllergene(allergene:Allergene):void{
     if(!this.allergeniSelezionati().some(a=>a.id==allergene.id)){
       this.allergeniSelezionati.update(elenco=> [...elenco,allergene]);
+      this.allergeni.update(elenco=> elenco.filter(a=> a.id !== allergene.id));
     }
   }
 
   rimuoviAllergene(allergene:Allergene):void{
     this.allergeniSelezionati.update(elenco => elenco.filter(a => a.id !== allergene.id));
+    this.allergeni.update(elenco=> [...elenco,allergene]);
   }
 
   resetForm():void{
     this.idIngrediente=null;
     this.nome='';
-    this.scadenza='';
     this.allergeniSelezionati.set([]);
   }
 

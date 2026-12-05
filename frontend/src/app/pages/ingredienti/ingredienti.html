@@ -8,9 +8,12 @@
         type="text"
         [(ngModel)]="nome"
         required=""/>
-        <button type="inserisci" (click)="salvaIngrediente()"> Salva </button>
+        <button type="submit"> Salva </button>
         <button type= "reset" (click)="resetForm()"> Reset </button>
       </form>
+      @if(errore){
+        <p class="messaggio-errore">{{ errore }} </p>
+      }
   </app-card>
   <app-card titolo="Allergeni associati">
     @for(allergene of allergeniSelezionati(); track allergene.id){

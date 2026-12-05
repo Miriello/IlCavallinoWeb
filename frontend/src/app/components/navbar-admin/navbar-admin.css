@@ -6,14 +6,14 @@
   padding: 0 5%;
   min-height: 76px;
 
-  background: var(--rosso);
-  color: white;
+  background: red;
+  color: red;
 }
 
 .logo {
   font-size: 25px;
   font-weight: 900;
-  color: white;
+  color: red;
   text-decoration: none;
 }
 

@@ -18,9 +18,30 @@
               </option>
              }
       </select>
+      <label for="descrizione"> Descrizione del prodotto: </label>
+      <input
+      id="descrizione"
+      name="descrizione"
+      type="text"
+      [(ngModel)]="descrizione">
+      <label for="prezzo"> Prezzo </label>
+      <input
+      id="prezzo"
+      name="prezzo"
+      type="number"
+      [(ngModel)]="prezzo">
+      <label for="urlImg">Percorso dell'immagine</label>
+      <input
+      id="urlImg"
+      name="urlImg"
+      type="text"
+      [(ngModel)]="urlImg">
       <button type="inserisci" (click)="salvaProdotto()"> Salva </button>
       <button type="reset" (click)="resetForm()"> Reset </button>
     </form>
+    @if(errore){
+      <p class="messaggio-errore"> {{ errore }} </p>
+    }
   </app-card>
   <app-card titolo="Ingredienti selezionati">
     @for(ingrediente of ingredientiSelezionati(); track ingrediente.id){

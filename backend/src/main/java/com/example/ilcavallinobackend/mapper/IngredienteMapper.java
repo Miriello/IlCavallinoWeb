@@ -10,19 +10,16 @@ public class IngredienteMapper {
         ingredienteDTO.setId(ingrediente.getId());
         ingredienteDTO.setNome(ingrediente.getNome());
         ingredienteDTO.setAllergeni(ingrediente.getAllergeni().stream().map(AllergeneMapper::toDTO).toList());
-        ingredienteDTO.setScadenza(ingrediente.getScadenza());
         return ingredienteDTO;
     }
 
     public static Ingrediente toEntity(IngredienteDTO ingredienteDTO){
         Ingrediente ingrediente = new Ingrediente();
         ingrediente.setNome(ingredienteDTO.getNome());
-        ingrediente.setScadenza(ingredienteDTO.getScadenza());
         return ingrediente;
     }
 
     public static void update(Ingrediente ingrediente, IngredienteDTO ingredienteDTO){
         ingrediente.setNome(ingredienteDTO.getNome());
-        ingrediente.setScadenza(ingredienteDTO.getScadenza());
     }
 }

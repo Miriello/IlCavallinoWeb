@@ -1,10 +1,10 @@
 import { Component, input, output, signal, computed } from '@angular/core';
 import { Prodotto, CategoriaProdotto } from '../../models/prodotto';
-import { ProdottoComponent } from '../prodotto-component/prodotto-component';
+import { ProdottoCard } from '../cards/prodotto-card/prodotto-card';
 
 @Component({
   selector: 'app-menu-component',
-  imports: [ProdottoComponent],
+  imports: [ProdottoCard],
   templateUrl: './menu-component.html',
   styleUrl: './menu-component.css'
 })

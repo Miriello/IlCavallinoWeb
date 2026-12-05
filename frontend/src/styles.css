@@ -6,15 +6,19 @@
   --colore_secondario: red;
   --colore_terziario: red;
   --colore_evidenziazione: grey;
-  --colore_sfondo: white;
+  --colore_sfondo: red;
+  --colore_sfondo_navbar: red;
+  --colore_testo_navbar:white;
+  --colore_logo:white;
   --colore_testo: black;
   --colore_bordi: black;
   --colore_messaggio_ok: green;
   --colore_messaggio_errore: red;
+  --colore_sfondo_pulsanti_navbar:red;
   --colore_pulsante_info: grey;
   --colore_pulsante_aggiunta:green;
   --colore_pulsante_rimozione:red;
-  --colore_superficie_card:white;
+  --colore_superficie_card:red;
   --colore_superficie_righe:white;
   --colore_tabs:grey;
 
@@ -24,10 +28,10 @@
 
   --durata_transizioni:20ms;
 
-  --opacita_card:0.9;
+  --opacita_card:0.0;
   --opacita_riga:0.9;
-  --opacita_form:0.9;
-  --opacita_navbar:1.0;
+  --opacita_form:0.0;
+  --opacita_navbar:0.0;
 
   --dimensione_max_pagina:1100px;
   --dimensione_icona_bottone:30px;

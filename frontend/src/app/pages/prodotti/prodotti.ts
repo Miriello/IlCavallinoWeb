@@ -35,7 +35,9 @@ export class Prodotti {
     this.ProdottoService.getProdotti().subscribe({
       next: (risposta) => {
         this.prodotti.set(risposta);
-      }
+        console.log("Prodotti caricati con successo")
+      },
+      error: () => console.log("Errore nel caricamento dei prodotti")
     })
   }
 
@@ -43,7 +45,9 @@ export class Prodotti {
     this.IngredienteService.getIngredienti().subscribe({
       next: (risposta) => {
         this.ingredienti.set(risposta);
-      }
+        console.log("Ingredienti caricati con successo")
+      },
+      error: () => console.log("Errore nel caricamento degli ingredienti")
     })
   }
 
@@ -52,7 +56,9 @@ export class Prodotti {
       next:()=> {
         this.resetForm();
         this.caricaProdotti();
-      }
+        console.log("Prodotto creato con successo")
+      },
+      error: () => console.log("Errore nella creazione del prodotto")
     })
   }
 
@@ -60,11 +66,13 @@ export class Prodotti {
   aggiungiIngrediente(ingrediente:Ingrediente):void{
     if(!this.ingredientiSelezionati().some(i=>i.id==ingrediente.id)){
       this.ingredientiSelezionati.update(ingredienti=>[...ingredienti,ingrediente]);
+      this.ingredienti.update(ingredienti=> ingredienti.filter(i=> i.id !== ingrediente.id))
     }
   }
 
   rimuoviIngrediente(ingrediente:Ingrediente):void{
     this.ingredientiSelezionati.update(ingredienti => ingredienti.filter(i => i.id !== ingrediente.id));
+    this.ingredienti.update(ingredienti=> [...ingredienti,ingrediente]); 
   }
 
   selezionaProdotto(prodotto:Prodotto):void{
@@ -82,7 +90,9 @@ export class Prodotti {
       next:()=> {
         this.resetForm();
         this.caricaProdotti();
-      }
+        console.log("Prodotto modificato con successo")
+      },
+      error: () => console.log("Errore nella modifica del prodotto")
     })
   }
 
@@ -90,7 +100,9 @@ export class Prodotti {
     this.ProdottoService.eliminaProdotto(idProdotto).subscribe({
       next:()=> {
         this.caricaProdotti();
-      }
+        console.log("Prodotto eliminato con successo")
+      },
+      error: () => console.log("Errore nell'eliminazione del prodotto")
     })
   }
 
