@@ -26,7 +26,7 @@ export class Ingredienti implements OnInit{
   allergeni = signal<Allergene[]>([]);
   allergeniSelezionati=signal<Allergene[]>([]);
   readonly allergeniDisponibili = computed(()=> {
-    return this.allergeni().filter(allergene => !this.allergeniSelezionati().some(allergene=>allergene.id===allergene.id));
+    return this.allergeni().filter(allergene => !this.allergeniSelezionati().some(a=>a.id===allergene.id));
   });
   
 

@@ -11,7 +11,7 @@
                 <button type="button" (click) = "elimina.emit(prodotto().id)"> Elimina </button>
             }
             @case('carrello'){
-                <strong> {{ prodotto().prezzo * quantita() | currency:'EUR' }}</strong>
+                <strong> {{ prezzo() ?? prodotto().prezzo * quantita() | currency:'EUR' }}</strong>
                 <button type="button" (click) = "aggiungi.emit(prodotto())"> + </button>
                 <strong> {{ quantita() }}</strong>
                 <button type="button" (click) = "rimuovi.emit(prodotto())"> - </button>

@@ -16,7 +16,7 @@ export class CarrelloService {
     aggiornaCarrello(carrello:Carrello):void{
         this.carrello.set(carrello.elenco);
     }
-
+    //QUESTA FUNZIONE NON MODIFICA IL DB, MODIFICA SOLO IL SIGNAL DI CARRELLO. 
     resettaCarrello():void{
         this.carrello.set([]);
     }

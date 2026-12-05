@@ -77,7 +77,7 @@ export class Carrello {
         }
         this.ordineService.creaOrdine().subscribe({
           next: ()=>{
-            this.carrelloService.svuotaCarrello();
+            this.carrelloService.resettaCarrello();
             this.router.navigate(['/mieiOrdini'])
           },
           error: () => {

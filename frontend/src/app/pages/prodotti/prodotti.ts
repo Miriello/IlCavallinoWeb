@@ -71,13 +71,11 @@ export class Prodotti {
   aggiungiIngrediente(ingrediente:Ingrediente):void{
     if(!this.ingredientiSelezionati().some(i=>i.id==ingrediente.id)){
       this.ingredientiSelezionati.update(ingredienti=>[...ingredienti,ingrediente]);
-      this.ingredienti.update(ingredienti=> ingredienti.filter(i=> i.id !== ingrediente.id))
     }
   }
 
   rimuoviIngrediente(ingrediente:Ingrediente):void{
     this.ingredientiSelezionati.update(ingredienti => ingredienti.filter(i => i.id !== ingrediente.id));
-    this.ingredienti.update(ingredienti=> [...ingredienti,ingrediente]); 
   }
 
   selezionaProdotto(prodotto:Prodotto):void{

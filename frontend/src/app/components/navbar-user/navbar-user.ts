@@ -12,9 +12,10 @@ import { CarrelloService } from '../../services/carrello';
 export class NavbarUser {
   private autenticazioneService = inject(AutenticazioneService);
   private router = inject(Router)
-  private readonly carrelloService = inject(CarrelloService);
+  readonly carrelloService = inject(CarrelloService);
 
   logout(): void {
+    this.carrelloService.resettaCarrello();
     localStorage.removeItem('sessione');
     this.autenticazioneService.logout();
     this.router.navigate(['/homepage']);
