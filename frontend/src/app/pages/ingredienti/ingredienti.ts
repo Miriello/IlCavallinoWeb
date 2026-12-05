@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { AllergeneList } from '../../components/lists/allergene-list/allergene-list';
 import { Card } from '../../components/cards/card/card';
 import { IngredienteList } from '../../components/lists/ingrediente-list/ingrediente-list';
@@ -25,6 +25,10 @@ export class Ingredienti implements OnInit{
 
   allergeni = signal<Allergene[]>([]);
   allergeniSelezionati=signal<Allergene[]>([]);
+  readonly allergeniDisponibili = computed(()=> {
+    return this.allergeni().filter(allergene => !this.allergeniSelezionati().some(allergene=>allergene.id===allergene.id));
+  });
+  
 
   caricaIngredienti():void{
     this.IngredienteService.getIngredienti().subscribe({
@@ -89,8 +93,8 @@ export class Ingredienti implements OnInit{
   eliminaIngrediente(idIngrediente:number):void{
     this.IngredienteService.eliminaIngrediente(idIngrediente).subscribe({
       next: ()=> {
-        this.resetForm;
-        this.caricaIngredienti;
+        this.resetForm();
+        this.caricaIngredienti();
         console.log("Ingrediente eliminato con successo")
       },
       error: () => console.log("Errore nell'eliminazione dell'ingrediente")
@@ -106,19 +110,18 @@ export class Ingredienti implements OnInit{
   aggiungiAllergene(allergene:Allergene):void{
     if(!this.allergeniSelezionati().some(a=>a.id==allergene.id)){
       this.allergeniSelezionati.update(elenco=> [...elenco,allergene]);
-      this.allergeni.update(elenco=> elenco.filter(a=> a.id !== allergene.id));
     }
   }
 
   rimuoviAllergene(allergene:Allergene):void{
     this.allergeniSelezionati.update(elenco => elenco.filter(a => a.id !== allergene.id));
-    this.allergeni.update(elenco=> [...elenco,allergene]);
   }
 
   resetForm():void{
     this.idIngrediente=null;
     this.nome='';
     this.allergeniSelezionati.set([]);
+    this.errore='';
   }
 
   ngOnInit(): void {

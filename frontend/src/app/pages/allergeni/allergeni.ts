@@ -86,6 +86,7 @@ export class Allergeni {
   resetForm():void{
     this.idAllergene= null;
     this.nome='';
+    this.errore='';
   }
 
   ngOnInit():void{

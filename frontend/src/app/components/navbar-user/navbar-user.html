@@ -6,7 +6,7 @@
     <div class="navbar-links">
         <a routerLink="/homepage" routerLinkActive="active">Home</a>
         <a routerLink="/menu" routerLinkActive="active">Menu</a>
-        <a routerLink="/carrello" routerLinkActive="active">Carrello</a>
+        <a routerLink="/carrello" routerLinkActive="active">Carrello ({{ carrelloService.numeroProdottiCarrello()}})</a>
         <a routerLink="/mieiOrdini" routerLinkActive="active">I Miei Ordini</a>
         <button type="button" (click)="logout()">Logout</button>
     </div>

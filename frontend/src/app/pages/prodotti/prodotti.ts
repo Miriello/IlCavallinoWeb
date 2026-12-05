@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { IngredienteList } from '../../components/lists/ingrediente-list/ingrediente-list';
 import { ProdottoList } from '../../components/lists/prodotto-list/prodotto-list';
 import { IngredienteService } from '../../services/ingrediente';
@@ -7,9 +7,10 @@ import { CategoriaProdotto, Prodotto } from '../../models/prodotto';
 import { Ingrediente } from '../../models/ingrediente';
 import { Card } from '../../components/cards/card/card';
 import { FormsModule } from '@angular/forms';
+import { CurrencyPipe } from '@angular/common';
 
 @Component({
-  imports: [Card, ProdottoList, IngredienteList, FormsModule],
+  imports: [Card, ProdottoList, IngredienteList, FormsModule, CurrencyPipe],
   selector: 'app-prodotti',
   styleUrl: './prodotti.css',
   templateUrl: './prodotti.html',
@@ -29,6 +30,10 @@ export class Prodotti {
   descrizione='';
   prezzo=0;
   urlImg='';
+
+  readonly ingredientiDisponibili = computed(()=> {
+    return this.ingredienti().filter(ingrediente => !this.ingredientiSelezionati().some(i=>i.id===ingrediente.id));
+  })
   
 
   caricaProdotti():void{
@@ -143,6 +148,7 @@ export class Prodotti {
     this.prezzo=0.00;
     this.ingredientiSelezionati.set([]);
     this.urlImg='';
+    this.errore='';
   }
 
   ngOnInit(): void {

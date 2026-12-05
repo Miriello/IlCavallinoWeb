@@ -1,5 +1,5 @@
 import { Component, computed } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { CarrelloService } from '../../services/carrello';
 import { inject } from '@angular/core';
 import { signal } from '@angular/core';
@@ -7,16 +7,19 @@ import { RigaCarrello } from '../../models/rigaCarrello';
 import { Card } from '../../components/cards/card/card';
 import { ProdottoList } from '../../components/lists/prodotto-list/prodotto-list';
 import { Prodotto } from '../../models/prodotto';
+import { CurrencyPipe } from '@angular/common';
+import { OrdineService } from '../../services/ordine';
 
 @Component({
-  imports: [Card, ProdottoList, RouterLink],
+  imports: [Card, ProdottoList, RouterLink, CurrencyPipe],
   selector: 'app-carrello',
   styleUrl: './carrello.css',
   templateUrl: './carrello.html',
 })
 export class Carrello {
-  private carrelloService = inject(CarrelloService);
-  carrello = signal<RigaCarrello[]>([]);
+  readonly carrelloService = inject(CarrelloService);
+  private readonly ordineService = inject(OrdineService);
+  private readonly router = inject(Router);
 
   caricaCarrello():void{
     this.carrelloService.getCarrello().subscribe({
@@ -67,6 +70,21 @@ export class Carrello {
       error: () => console.log("Errore nello svuotamento del carrello")
     })
   }
+
+  confermaOrdine():void{
+        if(this.carrelloService.numeroProdottiCarrello() === 0){
+          return;
+        }
+        this.ordineService.creaOrdine().subscribe({
+          next: ()=>{
+            this.carrelloService.svuotaCarrello();
+            this.router.navigate(['/mieiOrdini'])
+          },
+          error: () => {
+            console.log("Errore nella creazione dell'ordine");
+          }
+        })
+    }
   
   ngOnInit(): void {
     this.caricaCarrello();

@@ -1,11 +1,16 @@
 <div class="Gestione Prodotti">
 
   <app-card titolo = "Aggiungi Prodotti">
-    <form>
+    <form (ngSubmit)="salvaProdotto()">
       <label for="nome">
         Nome Prodotto: 
       </label>
-      <input nome="nome" />
+      <input 
+      id="nome"
+      name="nome"
+      type="text"
+      [(ngModel)]="nome"
+      required />
       <label for="categoria">Categoria prodotto:</label>
       <select
           id="categoria"
@@ -36,8 +41,8 @@
       name="urlImg"
       type="text"
       [(ngModel)]="urlImg">
-      <button type="inserisci" (click)="salvaProdotto()"> Salva </button>
-      <button type="reset" (click)="resetForm()"> Reset </button>
+      <button type="submit"> Salva </button>
+      <button type="button" (click)="resetForm()"> Reset </button>
     </form>
     @if(errore){
       <p class="messaggio-errore"> {{ errore }} </p>
@@ -53,7 +58,7 @@
     }
   </app-card>
   <app-card titolo="Ingredienti disponibili">
-    @for(ingrediente of ingredienti(); track ingrediente.id){
+    @for(ingrediente of ingredientiDisponibili(); track ingrediente.id){
       <app-ingrediente-list
       [ingrediente]="ingrediente"
       modalita="associazione"

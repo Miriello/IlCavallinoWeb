@@ -27,7 +27,7 @@
     }
   </app-card>
   <app-card titolo = "Lista Allergeni ">
-    @for(allergene of allergeni(); track allergene.id){
+    @for(allergene of allergeniDisponibili(); track allergene.id){
       <app-allergene-list 
       [allergene]= "allergene" 
       (aggiungi)="aggiungiAllergene($event)"

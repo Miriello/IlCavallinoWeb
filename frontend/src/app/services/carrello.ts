@@ -8,7 +8,7 @@ import { Observable, tap } from 'rxjs';
 export class CarrelloService {
     private readonly http = inject(HttpClient);
     private readonly apiUrl= 'http://localhost:8080/api/carrello';
-    private readonly carrello = signal<RigaCarrello[]>([]);
+    readonly carrello = signal<RigaCarrello[]>([]);
 
     getCarrello():Observable<Carrello>{
         return this.http.get<Carrello>(this.apiUrl);
@@ -40,9 +40,6 @@ export class CarrelloService {
     readonly numeroProdottiCarrello= computed(()=>{
         const carrello=this.carrello();
         let quantita=0;
-        if(carrello===null){
-            return quantita;
-        }
         for(let rigaCarrello of this.carrello()){
             quantita+=rigaCarrello.unita;
         }
@@ -52,11 +49,11 @@ export class CarrelloService {
     readonly importoCarrello= computed(()=>{
         const carrello=this.carrello();
         let totale =0;
-        if(carrello===null){
-            return totale;
-        }
         for(let rigaCarrello of this.carrello()){
             totale += rigaCarrello.prezzo * rigaCarrello.unita;
         }
+        return totale;
     });
+
+    
 }

@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { AutenticazioneService } from '../../services/autenticazione';
+import { CarrelloService } from '../../services/carrello';
 
 @Component({
   imports: [RouterLink, RouterLinkActive],
@@ -11,10 +12,21 @@ import { AutenticazioneService } from '../../services/autenticazione';
 export class NavbarUser {
   private autenticazioneService = inject(AutenticazioneService);
   private router = inject(Router)
+  private readonly carrelloService = inject(CarrelloService);
 
   logout(): void {
     localStorage.removeItem('sessione');
     this.autenticazioneService.logout();
     this.router.navigate(['/homepage']);
+  }
+  ngOnInit():void{
+    this.carrelloService.getCarrello().subscribe({
+      next:(risposta) => {
+        this.carrelloService.aggiornaCarrello(risposta);
+      },
+      error: () => {
+        console.log("Errore nel caricamento del carrello");
+      }
+    })
   }
 }

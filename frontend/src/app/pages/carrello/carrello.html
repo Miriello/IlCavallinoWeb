@@ -1,10 +1,17 @@
 <app-card titolo = "Riepilogo carrello">
-  @for(riga of carrello(); track riga.prodottoDTO.id){
+  @for(riga of carrelloService.carrello(); track riga.prodottoDTO.id){
     <app-prodotto-list 
     [prodotto]="riga.prodottoDTO"
     [quantita]="riga.unita"
     [prezzo]="riga.prezzo" 
     modalita="carrello"
+    (aggiungi)="aumentaQuantita($event)"
+    (rimuovi)="diminuisciQuantita($event)"
+    (elimina)="eliminaProdotto($event)"
     />
+  } @empty {
+    <p> Il carrello è vuoto </p>
+    <a routerLink="/menu">Torna al menu</a>
   }
   </app-card>
+  <button type="button" (click) ="confermaOrdine()"> Conferma Ordine </button>
