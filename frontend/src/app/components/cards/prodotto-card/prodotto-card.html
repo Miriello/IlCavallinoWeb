@@ -1,6 +1,8 @@
 <div class="prodotto-component">
     <strong>{{prodotto().nome}}</strong>
-    <img class="immagine-prodotto" [src] = "prodotto().urlImg" ?? >
+    <img class="immagine-prodotto" 
+    [src] = "prodotto().urlImg"  
+    [alt] = "prodotto().nome">
     <div class="prodotto_info">
         <p>{{prodotto().descrizione}}</p>
         <strong>{{prodotto().prezzo | currency:'EUR' }}</strong>

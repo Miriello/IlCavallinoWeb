@@ -3,8 +3,8 @@
     <div class="azioni">
         @switch (modalita()) {
             @case('gestione'){
-                <button type = "button" (click) = "modifica.emit(allergene())"> ✏️  </button>
-                <button type = "button" (click) = "elimina.emit(allergene().id)"> 🗑️ </button>      
+                <button type = "button" (click) = "modifica.emit(allergene())"> Modifica </button>
+                <button type = "button" (click) = "elimina.emit(allergene().id)"> Elimina </button>      
             }
             @case('associazione'){
                 <button type = "button" (click) = "aggiungi.emit(allergene())"> + </button>

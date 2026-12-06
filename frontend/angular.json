@@ -3,7 +3,10 @@
   "version": 1,
   "cli": {
     "packageManager": "npm",
-    "analytics": false
+    "analytics": false,
+    "cache": {
+      "enabled": false
+    }
   },
   "newProjectRoot": "projects",
   "projects": {
@@ -55,6 +58,7 @@
         },
         "serve": {
           "builder": "@angular/build:dev-server",
+          "options":{"poll": 100},
           "configurations": {
             "production": {
               "buildTarget": "frontend:build:production"

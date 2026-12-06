@@ -3,6 +3,7 @@
     <app-ordine-list 
     [ordine]="ordine"
     modalita="admin"
+    (elimina)="eliminaOrdine($event)"
     />
     } @empty {
     <p>Nessun ordine presente! </p>

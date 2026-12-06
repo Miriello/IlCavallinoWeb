@@ -1,17 +1,18 @@
 <div class = "riga">
     @switch(modalita()){
         @case("admin"){
-            <p>{{ordine().id }}</p>
-            <p>{{ordine().username }}</p>
-            <p> {{ordine().data }}</p>
-            <strong>{{ordine().totale}}</strong>
+            <p>Numero Ordine: {{ordine().id }}</p>
+            <p>Utente: {{ordine().username }}</p>
+            <p>Data Ordine: {{ordine().data }}</p>
+            <strong>Totale: {{ordine().totale | currency: 'EUR' }}</strong>
             <button type="button" (click) = "mostraDettagli = !mostraDettagli"> Dettagli </button>
+            <button type="button" (click) = "elimina.emit(ordine().id)"> Elimina ordine</button> 
 
         }
         @case('user'){
-            <p>{{ordine().id }}</p>
-            <p> {{ordine().data }}</p>
-            <strong>{{ordine().totale| currency:'EUR'}}</strong>
+            <p>Numero Ordine:{{ordine().id }}</p>
+            <p>Data Ordine: {{ordine().data }}</p>
+            <strong>Totale: {{ordine().totale| currency:'EUR'}}</strong>
             <button type="button" (click) = "mostraDettagli = !mostraDettagli"> Dettagli </button>
         }
     }

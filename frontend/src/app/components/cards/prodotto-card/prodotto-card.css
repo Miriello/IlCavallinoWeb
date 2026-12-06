@@ -85,7 +85,7 @@
 
 .allergeni_info,
 .ingredienti_info {
-    color: red;
+    color: white;
 }
 
 .allergeni_info:not(:empty),

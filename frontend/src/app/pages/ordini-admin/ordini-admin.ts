@@ -19,6 +19,15 @@ export class OrdiniAdmin {
       next:(risposta)=> this.ordini.set(risposta)
     })
   }
+  eliminaOrdine(idOrdine:number):void{
+    this.ordiniService.eliminaOrdine(idOrdine).subscribe({
+      next:() => {console.log("Ordine eliminato correttamente")
+        this.caricaOrdini();
+      },
+      error:()=> console.log("Errore nell'eliminazione dell'ordine")
+    })
+  }
+
   ngOnInit():void{
     this.caricaOrdini();
   }

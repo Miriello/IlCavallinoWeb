@@ -26,7 +26,6 @@ export class ProdottoCard {
     this.mostraAllergeni= false;
   }
 
-
   aggiungiAlCarrello(): void {
     this.aggiungi.emit(this.prodotto().id);
   }

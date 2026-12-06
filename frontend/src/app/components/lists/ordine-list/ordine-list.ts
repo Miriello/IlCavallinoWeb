@@ -13,4 +13,5 @@ export class OrdineList {
   ordine = input.required<Ordine>();
   modalita = input.required<'admin'|'user'>();
   mostraDettagli =false;
+  elimina = output<number>();
 }

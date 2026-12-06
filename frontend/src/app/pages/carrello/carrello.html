@@ -1,4 +1,4 @@
-<app-card titolo = "Riepilogo carrello">
+<app-card titolo = "Riepilogo carrello"> 
   @for(riga of carrelloService.carrello(); track riga.prodottoDTO.id){
     <app-prodotto-list 
     [prodotto]="riga.prodottoDTO"
@@ -14,4 +14,8 @@
     <a routerLink="/menu">Torna al menu</a>
   }
   </app-card>
-  <button type="button" (click) ="confermaOrdine()"> Conferma Ordine </button>
+  <app-card>
+    <strong> Subtotale: {{ carrelloService.importoCarrello() | currency: 'EUR' }}</strong>
+    <button type="button" (click) ="confermaOrdine()"> Conferma Ordine </button>
+    <button type="button" (click) ="svuotaCarrello()"> Svuota Carrello </button>
+  </app-card>
