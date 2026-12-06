@@ -44,7 +44,7 @@ ngOnInit(): void {
       return;
     } 
     if (this.autenticazioneService.statoCondiviso()?.ruolo == 'ADMIN') {
-      this.router.navigate(['/dashboard']);
+      this.router.navigate(['/prodotti']);
       return;
     }
     this.carrelloService.aggiungiAlCarrello(idProdotto,1).subscribe({
