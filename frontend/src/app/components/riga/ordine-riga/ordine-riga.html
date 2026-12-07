@@ -1,25 +1,32 @@
 <div class = "riga">
     @switch(modalita()){
         @case("admin"){
+            <div class="informazioni">
             <p>Numero Ordine: {{ordine().id }}</p>
             <p>Utente: {{ordine().username }}</p>
             <p>Data Ordine: {{ordine().data }}</p>
             <strong>Totale: {{ordine().totale | currency: 'EUR' }}</strong>
-            <button type="button" (click) = "mostraDettagli = !mostraDettagli"> Dettagli </button>
-            <button type="button" (click) = "elimina.emit(ordine().id)"> Elimina ordine</button> 
-
+            </div>
+            <div class="azioni">
+            <button type="bottone bottone-info" (click) = "mostraDettagli = !mostraDettagli"> Dettagli </button>
+            <button type="bottone bottone-elimina" (click) = "elimina.emit(ordine().id)"> Elimina ordine</button> 
+            </div>
         }
         @case('user'){
+            <div class="informazioni">
             <p>Numero Ordine:{{ordine().id }}</p>
             <p>Data Ordine: {{ordine().data }}</p>
             <strong>Totale: {{ordine().totale| currency:'EUR'}}</strong>
-            <button type="button" (click) = "mostraDettagli = !mostraDettagli"> Dettagli </button>
+            </div>
+            <div class="azioni">
+            <button type="bottone bottone-info" (click) = "mostraDettagli = !mostraDettagli"> Dettagli </button>
+            </div>
         }
     }
 </div>
 @if(mostraDettagli){
     @for(riga of ordine().carrelloDTO.elenco; track riga.prodottoDTO.id){
-        <app-prodotto-list 
+        <app-prodotto-riga 
         [prodotto] = "riga.prodottoDTO"
         [quantita] ="riga.unita"
         [prezzo]= "riga.prezzo"

@@ -1,6 +1,6 @@
 <app-card titolo = "Riepilogo carrello"> 
   @for(riga of carrelloService.carrello(); track riga.prodottoDTO.id){
-    <app-prodotto-list 
+    <app-prodotto-riga 
     [prodotto]="riga.prodottoDTO"
     [quantita]="riga.unita"
     [prezzo]="riga.prezzo" 

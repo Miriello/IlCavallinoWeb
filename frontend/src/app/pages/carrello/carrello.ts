@@ -2,16 +2,15 @@ import { Component, computed } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { CarrelloService } from '../../services/carrello';
 import { inject } from '@angular/core';
-import { signal } from '@angular/core';
 import { RigaCarrello } from '../../models/rigaCarrello';
 import { Card } from '../../components/cards/card/card';
-import { ProdottoList } from '../../components/lists/prodotto-list/prodotto-list';
+import { ProdottoRiga } from '../../components/riga/prodotto-riga/prodotto-riga';
 import { Prodotto } from '../../models/prodotto';
 import { CurrencyPipe } from '@angular/common';
 import { OrdineService } from '../../services/ordine';
 
 @Component({
-  imports: [Card, ProdottoList, RouterLink, CurrencyPipe],
+  imports: [Card, ProdottoRiga, RouterLink, CurrencyPipe],
   selector: 'app-carrello',
   styleUrl: './carrello.css',
   templateUrl: './carrello.html',

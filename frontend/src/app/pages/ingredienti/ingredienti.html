@@ -17,7 +17,7 @@
   </app-card>
   <app-card titolo="Allergeni associati">
     @for(allergene of allergeniSelezionati(); track allergene.id){
-      <app-allergene-list 
+      <app-allergene-riga 
       [allergene]="allergene"
       modalita="associazione"
       (aggiungi)="aggiungiAllergene($event)"
@@ -28,7 +28,7 @@
   </app-card>
   <app-card titolo = "Lista Allergeni ">
     @for(allergene of allergeniDisponibili(); track allergene.id){
-      <app-allergene-list 
+      <app-allergene-riga 
       [allergene]= "allergene" 
       (aggiungi)="aggiungiAllergene($event)"
       (rimuovi)="rimuoviAllergene($event)"
@@ -37,7 +37,7 @@
   </app-card>
   <app-card titolo = "Ingredienti Presenti">
     @for(ingrediente of ingredienti(); track ingrediente.id){
-      <app-ingrediente-list 
+      <app-ingrediente-riga 
       [ingrediente] ="ingrediente"
       (modifica)="selezionaIngrediente($event)"
       (elimina)="eliminaIngrediente($event)"

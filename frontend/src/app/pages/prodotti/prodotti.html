@@ -50,7 +50,7 @@
   </app-card>
   <app-card titolo="Ingredienti selezionati">
     @for(ingrediente of ingredientiSelezionati(); track ingrediente.id){
-      <app-ingrediente-list
+      <app-ingrediente-riga
       [ingrediente]="ingrediente"
       modalita="associazione"
       (aggiungi)="aggiungiIngrediente($event)"
@@ -59,7 +59,7 @@
   </app-card>
   <app-card titolo="Ingredienti disponibili">
     @for(ingrediente of ingredientiDisponibili(); track ingrediente.id){
-      <app-ingrediente-list
+      <app-ingrediente-riga
       [ingrediente]="ingrediente"
       modalita="associazione"
       (aggiungi)="aggiungiIngrediente($event)"
@@ -68,7 +68,7 @@
   </app-card>
   <app-card titolo="Prodotti presenti">
     @for(prodotto of prodotti(); track prodotto.id){
-      <app-prodotto-list 
+      <app-prodotto-riga 
       [prodotto] ="prodotto"
       modalita="gestione"
       (modifica)="selezionaProdotto($event)"

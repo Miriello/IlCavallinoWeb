@@ -3,11 +3,11 @@ import { Ingrediente } from '../../../models/ingrediente';
 
 @Component({
   imports: [],
-  selector: 'app-ingrediente-list',
-  styleUrl: './ingrediente-list.css',
-  templateUrl: './ingrediente-list.html',
+  selector: 'app-ingrediente-riga',
+  styleUrl: './ingrediente-riga.css',
+  templateUrl: './ingrediente-riga.html',
 })
-export class IngredienteList {
+export class IngredienteRiga {
   ingrediente = input.required<Ingrediente>();
   modalita = input.required<'gestione'|'associazione'|'lettura'>();
   aggiungi = output<Ingrediente>();

@@ -1,15 +1,15 @@
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
-import { AllergeneList } from '../../components/lists/allergene-list/allergene-list';
 import { Card } from '../../components/cards/card/card';
-import { IngredienteList } from '../../components/lists/ingrediente-list/ingrediente-list';
 import { FormsModule } from '@angular/forms';
 import { IngredienteService } from '../../services/ingrediente';
 import { AllergeneService } from '../../services/allergene';
 import { Ingrediente } from '../../models/ingrediente';
 import { Allergene } from '../../models/allergene';
+import { IngredienteRiga } from '../../components/riga/ingrediente-riga/ingrediente-riga';
+import { AllergeneRiga } from '../../components/riga/allergene-riga/allergene-riga';
 
 @Component({
-  imports: [Card, IngredienteList,AllergeneList, FormsModule],
+  imports: [Card, IngredienteRiga,AllergeneRiga, FormsModule],
   selector: 'app-ingredienti',
   styleUrl: './ingredienti.css',
   templateUrl: './ingredienti.html',

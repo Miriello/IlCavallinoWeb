@@ -3,11 +3,11 @@ import { Allergene } from '../../../models/allergene';
 
 @Component({
   imports: [],
-  selector: 'app-allergene-list',
-  styleUrl: './allergene-list.css',
-  templateUrl: './allergene-list.html',
+  selector: 'app-allergene-riga',
+  styleUrl: './allergene-riga.css',
+  templateUrl: './allergene-riga.html',
 })
-export class AllergeneList {
+export class AllergeneRiga {
   allergene = input.required<Allergene>();
   modalita = input.required<'gestione'|'associazione'|'lettura'>();
   aggiungi = output<Allergene>();

@@ -1,6 +1,6 @@
 /* Definizione dello stile globale da usare nella web app */
 :root{
-  --font_principale:Arial;
+  --font_principale: Arial, sans-serif;
 
   --colore_primario: red;
   --colore_secondario: red;
@@ -14,10 +14,12 @@
   --colore_bordi: black;
   --colore_messaggio_ok: green;
   --colore_messaggio_errore: red;
-  --colore_sfondo_pulsanti_navbar:red;
-  --colore_pulsante_info: grey;
-  --colore_pulsante_aggiunta:green;
-  --colore_pulsante_rimozione:red;
+  --colore_sfondo_pulsante_navbar:red;
+  --colore_bottone_info: grey;
+  --colore_bottone_aggiungi:green;
+  --colore_bottone_rimuovi:red;
+  --colore_bottone_modifica: grey;
+  --colore_bottone_elimina:red ;
   --colore_superficie_card:red;
   --colore_superficie_righe:white;
   --colore_tabs:grey;
@@ -47,18 +49,73 @@
   --dimensione_font_elementi_navbar:10px;
   --dimensione_font_descrizione:12px;
   --dimensione_font_categorie:8px;
-  --dimensione_font_bottoni:5px;
+  --dimensione_font_bottoni:14px;
 
-  --padding_card:10px;
-  --padding_riga:10px;
-  --padding_form:10px;
+  --padding_card:20px;
+  --padding_riga:12px;
+  --padding_form:15px;
   --padding_bottone:10px;
 
   --distanza_tra_elementi:12px;
-  --distanza_tra_sezioni:10px;
+  --distanza_tra_sezioni:20px;
 
-  --spessore_bordo:1px;
+  --spessore_bordo:2px;
   --stile_bordo:solid;
 
+  .riga {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--distanza_tra_elementi);
+
+    padding: var(--padding_riga);
+    margin-bottom: var(--distanza_tra_elementi);
+    
+    background-color: var(--colore_superficie_righe);
+    border: var(--spessore_bordo) solid var(--colore_bordi);
+    border-radius: var(--raggio_riga);
+  }
+
+  .azioniRiga {
+    display: flex;
+    align-items: center;
+    gap: var(--distanza_tra_elementi);
+  }
+
+  .bottone {
+    paddign: var(--padding_bottone);
+    border: none;
+    border-radius: var(--raggio_bottone);
+
+    font-family: var(--font_principale);
+    font-size: var(--dimensione_font_bottoni);
+
+    color:white;
+    cursor:pointer;
+  }
+
+  .bottone-info {
+    background-color: var(--colore_bottone_info);
+  }
+
+  .bottone-aggiungi {
+    background-color: var(--colore_bottone_aggiugi);
+  }
+
+  .bottone-rimuovi {
+    background-color: var(--colore_bottone_rimuovi);
+  }
+
+  .bottone-modifica{
+    background-color: var(--colore_bottone_modifica);
+  }
+
+  .bottone-elimina {
+    background-color: var(--colore_bottone_elimina);
+  }
+
+  .pulsanti:hover{
+    opacity:0.8;
+  }
 
 }

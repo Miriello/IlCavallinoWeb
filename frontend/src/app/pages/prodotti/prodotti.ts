@@ -1,6 +1,4 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { IngredienteList } from '../../components/lists/ingrediente-list/ingrediente-list';
-import { ProdottoList } from '../../components/lists/prodotto-list/prodotto-list';
 import { IngredienteService } from '../../services/ingrediente';
 import { ProdottoService } from '../../services/prodotto';
 import { CategoriaProdotto, Prodotto } from '../../models/prodotto';
@@ -8,9 +6,11 @@ import { Ingrediente } from '../../models/ingrediente';
 import { Card } from '../../components/cards/card/card';
 import { FormsModule } from '@angular/forms';
 import { CurrencyPipe } from '@angular/common';
+import { ProdottoRiga } from '../../components/riga/prodotto-riga/prodotto-riga';
+import { IngredienteRiga } from '../../components/riga/ingrediente-riga/ingrediente-riga';
 
 @Component({
-  imports: [Card, ProdottoList, IngredienteList, FormsModule, CurrencyPipe],
+  imports: [Card, ProdottoRiga, IngredienteRiga, FormsModule, CurrencyPipe],
   selector: 'app-prodotti',
   styleUrl: './prodotti.css',
   templateUrl: './prodotti.html',

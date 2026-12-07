@@ -19,7 +19,7 @@
   </app-card>
   <app-card titolo = "Allergeni presenti ">
   @for(allergene of allergeni(); track allergene.id){
-    <app-allergene-list 
+    <app-allergene-riga
     [allergene]= "allergene" 
     (modifica)="selezionaAllergene($event)"
     (elimina)="eliminaAllergene($event)"

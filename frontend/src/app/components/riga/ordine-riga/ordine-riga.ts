@@ -1,15 +1,15 @@
 import { Component, inject, input, output } from '@angular/core';
 import { Ordine } from '../../../models/ordine';
 import { CurrencyPipe } from '@angular/common';
-import { ProdottoList } from '../prodotto-list/prodotto-list';
+import { ProdottoRiga } from '../prodotto-riga/prodotto-riga';
 
 @Component({
-  imports: [ProdottoList, CurrencyPipe],
-  selector: 'app-ordine-list',
-  styleUrl: './ordine-list.css',
-  templateUrl: './ordine-list.html',
+  imports: [ProdottoRiga, CurrencyPipe],
+  selector: 'app-ordine-riga',
+  styleUrl: './ordine-riga.css',
+  templateUrl: './ordine-riga.html',
 })
-export class OrdineList {
+export class OrdineRiga {
   ordine = input.required<Ordine>();
   modalita = input.required<'admin'|'user'>();
   mostraDettagli =false;

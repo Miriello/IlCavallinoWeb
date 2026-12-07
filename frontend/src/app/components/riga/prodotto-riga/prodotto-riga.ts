@@ -4,11 +4,11 @@ import { CurrencyPipe } from '@angular/common';
 
 @Component({
   imports: [CurrencyPipe],
-  selector: 'app-prodotto-list',
-  styleUrl: './prodotto-list.css',
-  templateUrl: './prodotto-list.html',
+  selector: 'app-prodotto-riga',
+  styleUrl: './prodotto-riga.css',
+  templateUrl: './prodotto-riga.html',
 })
-export class ProdottoList {
+export class ProdottoRiga {
   quantita = input<number>(1);
   prodotto = input.required<Prodotto>();
   prezzo = input<number>();

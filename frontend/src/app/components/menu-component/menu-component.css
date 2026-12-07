@@ -22,12 +22,12 @@
 }
 
 .menu-tabs button:hover {
-    background-color: #45464e;
+    background-color: grey;
 }
 
 .menu-tabs button.active {
-    background-color: var(--rosso);
-    border-color: #198754;
+    background-color: grey;
+    border-color: red;
 }
 .menu-griglia {
     display: grid;

@@ -1,13 +1,12 @@
 import { Component, inject, signal } from '@angular/core';
 import { Card } from '../../components/cards/card/card';
-import { AllergeneList } from '../../components/lists/allergene-list/allergene-list';
 import { AllergeneService } from '../../services/allergene';
 import { Allergene } from '../../models/allergene';
-import { Observable } from 'rxjs';
 import { FormsModule } from '@angular/forms';
+import { AllergeneRiga } from '../../components/riga/allergene-riga/allergene-riga';
 
 @Component({
-  imports: [Card,AllergeneList, FormsModule],
+  imports: [Card, AllergeneRiga, FormsModule],
   selector: 'app-allergeni-page',
   styleUrl: './allergeni.css',
   templateUrl: './allergeni.html',

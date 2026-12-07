@@ -51,7 +51,7 @@
     height: 38px;
     flex-shrink: 0;
 
-    border-radius: 50%;
+    border-radius: 60%;
     border: 1px solid #555;
 
     background-color: #25262c;
@@ -65,7 +65,7 @@
 }
 
 .prodotto-bottoni button:hover {
-    background-color: #45464e;
+    background-color: grey;
 }
 
 
@@ -73,13 +73,13 @@
     margin-left: auto;
     margin-right: 0;
 
-    background-color: #198754;
+    background-color: black;
     border: none;
     font-size: 24px;
 }
 
 .prodotto-bottoni .aggiungi-button:hover {
-    background-color: #146c43;
+    background-color: green;
 }
 
 
