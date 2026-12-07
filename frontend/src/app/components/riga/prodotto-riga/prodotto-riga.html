@@ -1,27 +1,23 @@
 <div class = "riga">
-    <div class="informazioni">
+    <div class="informazioni-riga">
         <strong> {{ prodotto().nome }} </strong>
-        <strong> {{ (prezzo() ?? prodotto().prezzo) * (quantita() ?? 1) | currency:'EUR' }} </strong>
+        <strong> {{ (prezzo() ?? prodotto().prezzo) * quantita() | currency:'EUR' }} </strong>
     </div>
-    <div class="azioni">
+    <div class="azioni-riga">
         @switch (modalita()) {
             @case('gestione'){
-                <div class="azioni">
-                <button type="button" (click) = "modifica.emit(prodotto())"> Modifica </button>
-                <button type="button" (click) = "elimina.emit(prodotto().id)"> Elimina </button>
-                </div>    
+                <button type="button" class="bottone bottone-modifica" (click) = "modifica.emit(prodotto())"> Modifica </button>
+                <button type="button" class="bottone bottone-elimina" (click) = "elimina.emit(prodotto().id)"> Elimina </button>
+
             }
             @case('carrello'){
-                <div class="azioni">
-                <button type="button" (click) = "aggiungi.emit(prodotto())"> + </button>
+                <button type="button" class="bottone bottone-aggiungi" (click) = "aggiungi.emit(prodotto())"> + </button>
                 <strong> {{ quantita() }}</strong>
-                <button type="button" (click) = "rimuovi.emit(prodotto())"> - </button>
-                <button type="button" (click) = "elimina.emit(prodotto().id)"> Elimina </button>
-                </div>
+                <button type="button" class="bottone bottone-rimuovi" (click) = "rimuovi.emit(prodotto())"> - </button>
+                <button type="button" class="bottone bottone-elimina" (click) = "elimina.emit(prodotto().id)"> Elimina </button>
             }
             @case("ordine"){
                 <span> {{ quantita() }}</span>
-                <strong> {{(prezzo() ?? prodotto().prezzo) * quantita() | currency:'EUR' }} </strong>
             }
         }
         

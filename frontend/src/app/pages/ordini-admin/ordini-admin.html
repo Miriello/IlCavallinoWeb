@@ -1,6 +1,6 @@
 <app-card titolo = "Pagina Ordini">
     @for(ordine of ordini(); track ordine.id){
-    <app-ordine-list 
+    <app-ordine-riga 
     [ordine]="ordine"
     modalita="admin"
     (elimina)="eliminaOrdine($event)"

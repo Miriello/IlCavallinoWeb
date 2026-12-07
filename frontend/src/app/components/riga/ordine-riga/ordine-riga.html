@@ -1,25 +1,25 @@
 <div class = "riga">
     @switch(modalita()){
         @case("admin"){
-            <div class="informazioni">
+            <div class="informazioni-riga">
             <p>Numero Ordine: {{ordine().id }}</p>
             <p>Utente: {{ordine().username }}</p>
             <p>Data Ordine: {{ordine().data }}</p>
             <strong>Totale: {{ordine().totale | currency: 'EUR' }}</strong>
             </div>
-            <div class="azioni">
-            <button type="bottone bottone-info" (click) = "mostraDettagli = !mostraDettagli"> Dettagli </button>
-            <button type="bottone bottone-elimina" (click) = "elimina.emit(ordine().id)"> Elimina ordine</button> 
+            <div class="azioni-riga">
+            <button type="button" class="bottone bottone-info" (click) = "mostraDettagli = !mostraDettagli"> Dettagli </button>
+            <button type="button" class="bottone bottone-elimina" (click) = "elimina.emit(ordine().id)"> Elimina ordine</button> 
             </div>
         }
         @case('user'){
-            <div class="informazioni">
+            <div class="informazioni-riga">
             <p>Numero Ordine:{{ordine().id }}</p>
             <p>Data Ordine: {{ordine().data }}</p>
             <strong>Totale: {{ordine().totale| currency:'EUR'}}</strong>
             </div>
-            <div class="azioni">
-            <button type="bottone bottone-info" (click) = "mostraDettagli = !mostraDettagli"> Dettagli </button>
+            <div class="azioni-riga">
+            <button type="button" class="bottone bottone-info" (click) = "mostraDettagli = !mostraDettagli"> Dettagli </button>
             </div>
         }
     }

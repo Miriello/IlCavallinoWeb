@@ -1,16 +1,16 @@
 <div class = "riga">
-    <div class="informazioni">
+    <div class="informazioni-riga">
         <strong> {{ ingrediente().nome }} </strong>
     </div>
-    <div class="azioni">
+    <div class="azioni-riga">
         @switch (modalita()) {
             @case('gestione'){
-                <button type="bottone bottone-modifica" (click) = "modifica.emit(ingrediente())"> modifica </button>
-                <button type="bottone bottone-elimina" (click) = "elimina.emit(ingrediente().id)"> elimina </button>
+                <button type="button" class="bottone bottone-modifica" (click) = "modifica.emit(ingrediente())"> modifica </button>
+                <button type="button" class="bottone bottone-elimina" (click) = "elimina.emit(ingrediente().id)"> elimina </button>
             }
             @case('associazione'){
-                <button type="bottone bottone-aggiungi" (click) = "aggiungi.emit(ingrediente())"> + </button>
-                <button type="bottone bottone-rimuovi" (click) = "rimuovi.emit(ingrediente())"> - </button>
+                <button type="button" class="bottone bottone-aggiungi" (click) = "aggiungi.emit(ingrediente())"> Aggiungi </button>
+                <button type="button" class="bottone bottone-rimuovi" (click) = "rimuovi.emit(ingrediente())"> Rimuovi </button>
             }
         }
     </div> 

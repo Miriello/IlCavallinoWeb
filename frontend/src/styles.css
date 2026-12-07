@@ -61,61 +61,71 @@
 
   --spessore_bordo:2px;
   --stile_bordo:solid;
+}
 
-  .riga {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--distanza_tra_elementi);
+.riga {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--distanza_tra_elementi);
 
-    padding: var(--padding_riga);
-    margin-bottom: var(--distanza_tra_elementi);
-    
-    background-color: var(--colore_superficie_righe);
-    border: var(--spessore_bordo) solid var(--colore_bordi);
-    border-radius: var(--raggio_riga);
-  }
+  padding: var(--padding_riga);
+  margin-bottom: var(--distanza_tra_elementi);
+  
+  background-color: var(--colore_superficie_righe);
+  border: var(--spessore_bordo) solid var(--colore_bordi);
+  border-radius: var(--raggio_riga);
+}
 
-  .azioniRiga {
-    display: flex;
-    align-items: center;
-    gap: var(--distanza_tra_elementi);
-  }
+.informazioni-riga{
+  display:flex;
+  flex-direction: column; 
+  gap:5px;
+}
 
-  .bottone {
-    paddign: var(--padding_bottone);
-    border: none;
-    border-radius: var(--raggio_bottone);
+.azioni-riga {
+  display: flex;
+  align-items: center;
+  gap: var(--distanza_tra_elementi);
+}
 
-    font-family: var(--font_principale);
-    font-size: var(--dimensione_font_bottoni);
+.bottone {
+  paddign: var(--padding_bottone);
+  border: none;
+  border-radius: var(--raggio_bottone);
 
-    color:white;
-    cursor:pointer;
-  }
+  font-family: var(--font_principale);
+  font-size: var(--dimensione_font_bottoni);
 
-  .bottone-info {
-    background-color: var(--colore_bottone_info);
-  }
+  color:white;
+  cursor:pointer;
+}
 
-  .bottone-aggiungi {
-    background-color: var(--colore_bottone_aggiugi);
-  }
+.bottone-info {
+  background-color: var(--colore_bottone_info);
+}
 
-  .bottone-rimuovi {
-    background-color: var(--colore_bottone_rimuovi);
-  }
+.bottone-aggiungi {
+  background-color: var(--colore_bottone_aggiungi);
+}
 
-  .bottone-modifica{
-    background-color: var(--colore_bottone_modifica);
-  }
+.bottone-rimuovi {
+  background-color: var(--colore_bottone_rimuovi);
+}
 
-  .bottone-elimina {
-    background-color: var(--colore_bottone_elimina);
-  }
+.bottone-modifica{
+  background-color: var(--colore_bottone_modifica);
+}
 
-  .pulsanti:hover{
-    opacity:0.8;
-  }
+.bottone-elimina {
+  background-color: var(--colore_bottone_elimina);
+}
 
+.pulsanti:hover{
+  opacity:0.8;
+}
+
+.form-prodotti{
+  dispay: flex;
+  align-direction: column;
 }

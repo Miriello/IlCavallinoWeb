@@ -1,11 +1,11 @@
 import { Component, inject, signal } from '@angular/core';
 import { OrdineService } from '../../services/ordine';
 import { Card } from '../../components/cards/card/card';
-import { OrdineList } from '../../components/lists/ordine-list/ordine-list';
 import { Ordine } from '../../models/ordine';
+import { OrdineRiga } from '../../components/riga/ordine-riga/ordine-riga';
 
 @Component({
-  imports: [Card, OrdineList],
+  imports: [Card, OrdineRiga],
   selector: 'app-ordini-page-admin',
   styleUrl: './ordini-admin.css',
   templateUrl: './ordini-admin.html',
