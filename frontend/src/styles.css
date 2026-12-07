@@ -83,6 +83,10 @@
   gap:5px;
 }
 
+.informazioni-riga p {
+  margin:0;
+}
+
 .azioni-riga {
   display: flex;
   align-items: center;
@@ -90,19 +94,20 @@
 }
 
 .bottone {
-  paddign: var(--padding_bottone);
-  border: none;
+  padding: var(--padding_bottone);
+  border: black;
   border-radius: var(--raggio_bottone);
 
   font-family: var(--font_principale);
   font-size: var(--dimensione_font_bottoni);
 
   color:white;
-  cursor:pointer;
+  cursor: pointer;
 }
 
 .bottone-info {
   background-color: var(--colore_bottone_info);
+  cursor: help;
 }
 
 .bottone-aggiungi {
@@ -121,11 +126,38 @@
   background-color: var(--colore_bottone_elimina);
 }
 
-.pulsanti:hover{
+.bottone:hover{
   opacity:0.8;
 }
 
 .form-prodotti{
-  dispay: flex;
-  align-direction: column;
+  display: flex;
+  flex-direction: column;
+  gap:5px;
+}
+
+.card{
+  background-color: var(--colore_sfondo_card);
+  border-radius: var(--raggio_card);
+  padding: var(--padding_card);
+  
+  border: var(--spessore_bordo_card)
+          var(--stile_bordo_card)
+          var(--colore_bordo_card);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--distanza_tra_elementi);
+}
+
+.card h2 {
+  margin:0;
+  font-size: var(--dimensione_fond_titoli_card);
+}
+
+.body{
+  margin:0;
+  font-family: var(--font_principale);
+  background-color: var(--colore_sfondo);
+  color:var(--colore_testo);
 }
