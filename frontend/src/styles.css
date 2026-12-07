@@ -11,7 +11,8 @@
   --colore_testo_navbar:white;
   --colore_logo:white;
   --colore_testo: black;
-  --colore_bordi: black;
+  --colore_bordo: black;
+  --colore_bordo_card: black;
   --colore_messaggio_ok: green;
   --colore_messaggio_errore: red;
   --colore_sfondo_pulsante_navbar:red;
@@ -20,23 +21,23 @@
   --colore_bottone_rimuovi:red;
   --colore_bottone_modifica: grey;
   --colore_bottone_elimina:red ;
-  --colore_superficie_card:red;
-  --colore_superficie_righe:white;
+  --colore_sfondo_card:rgba(236, 141, 141, 0.813);
+  --colore_sfondo_righe:rgb(255, 255, 255);
   --colore_tabs:grey;
 
-  --raggio_card: 20px;
-  --raggio_riga: 20px;
+  --raggio_card: 18px;
+  --raggio_riga: 18px;
   --raggio_bottone:20px;
 
   --durata_transizioni:20ms;
 
   --opacita_card:0.0;
-  --opacita_riga:0.9;
+  --opacita_riga:0.0;
   --opacita_form:0.0;
   --opacita_navbar:0.0;
 
   --dimensione_max_pagina:1100px;
-  --dimensione_icona_bottone:30px;
+  --dimensione_icona_bottone:20px;
   --dimensione_bottone:40px;
   --distanza_dei_contenuti_dal_bordo:10px;
   --dimensione_immagine_info:200px;
@@ -51,16 +52,16 @@
   --dimensione_font_categorie:8px;
   --dimensione_font_bottoni:14px;
 
-  --padding_card:20px;
+  --padding_card:30px;
   --padding_riga:12px;
   --padding_form:15px;
   --padding_bottone:10px;
 
-  --distanza_tra_elementi:12px;
+  --distanza_tra_elementi:10px;
   --distanza_tra_sezioni:20px;
 
-  --spessore_bordo:2px;
-  --stile_bordo:solid;
+  --spessore_bordo_card:1px;
+  --stile_bordo_card:block;
 }
 
 .riga {
@@ -72,7 +73,7 @@
   padding: var(--padding_riga);
   margin-bottom: var(--distanza_tra_elementi);
   
-  background-color: var(--colore_superficie_righe);
+  background-color: var(--colore_sfondo_righe);
   border: var(--spessore_bordo) solid var(--colore_bordi);
   border-radius: var(--raggio_riga);
 }
@@ -145,8 +146,8 @@
           var(--stile_bordo_card)
           var(--colore_bordo_card);
 
-  display: flex;
-  flex-direction: column;
+  display:flex;
+  flex-direction:column;
   gap: var(--distanza_tra_elementi);
 }
 
@@ -155,8 +156,8 @@
   font-size: var(--dimensione_fond_titoli_card);
 }
 
-.body{
-  margin:0;
+body{
+  margin:3px;
   font-family: var(--font_principale);
   background-color: var(--colore_sfondo);
   color:var(--colore_testo);
