@@ -1,7 +1,6 @@
-<div class="Gestione Prodotti">
-
+<div class="pagina">
   <app-card titolo = "Aggiungi Prodotti">
-    <form class="form-prodotti" (ngSubmit)="salvaProdotto()">
+    <form class="form-gestione" (ngSubmit)="salvaProdotto()">
       <label for="nome">
         Nome Prodotto: 
       </label>
@@ -41,8 +40,8 @@
       name="urlImg"
       type="text"
       [(ngModel)]="urlImg">
-      <button type="submit"> Salva </button>
-      <button type="button" (click)="resetForm()"> Reset </button>
+      <button type="submit" class="bottone bottone-aggiungi"> Salva </button>
+      <button type="button" class="bottone bottone-rimuovi" (click)="resetForm()"> Reset </button>
     </form>
     @if(errore){
       <p class="messaggio-errore"> {{ errore }} </p>

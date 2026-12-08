@@ -1,6 +1,6 @@
-<div class = "Gestione allergeni">
+<div class = "pagina">
   <app-card titolo= "Aggiungi Allergene">
-    <form (ngSubmit)="salvaAllergene()">
+    <form class="form-gestione" (ngSubmit)="salvaAllergene()">
       <label for="nome">
         Nome allergene: 
       </label>
@@ -10,8 +10,10 @@
       type="text"
       [(ngModel)] = "nome"
       required/>
-      <button type="submit"> Salva </button>
-      <button type= "button" (click)="resetForm()"> Reset </button>
+      <div class="azioni-riga">
+      <button type="submit" class="bottone bottone-aggiungi"> Salva </button>
+      <button type= "button" class="bottone bottone-rimuovi" (click)="resetForm()"> Reset </button>
+      </div>
     </form>
     @if(errore){
       <p class="messaggio-errore">{{ errore }}</p>

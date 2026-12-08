@@ -1,6 +1,6 @@
-<div class="Gestione Ingredienti">
+<div class="pagina">
   <app-card titolo= "Aggiungi Ingrediente">
-      <form (ngSubmit) = "salvaIngrediente()">
+      <form class="form-gestione" (ngSubmit) = "salvaIngrediente()">
         <label for="nome">Nome Ingrediente: </label>
         <input 
         id="nome"
@@ -8,8 +8,8 @@
         type="text"
         [(ngModel)]="nome"
         required=""/>
-        <button type="submit"> Salva </button>
-        <button type= "reset" (click)="resetForm()"> Reset </button>
+        <button type="submit" class="bottone bottone-aggiungi"> Salva </button>
+        <button type= "reset" class="bottone bottone-rimuovi" (click)="resetForm()"> Reset </button>
       </form>
       @if(errore){
         <p class="messaggio-errore">{{ errore }} </p>

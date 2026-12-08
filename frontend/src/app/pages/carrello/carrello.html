@@ -1,4 +1,4 @@
-<app-card titolo = "Riepilogo carrello"> 
+<app-card titolo = "pagina"> 
   @for(riga of carrelloService.carrello(); track riga.prodottoDTO.id){
     <app-prodotto-riga 
     [prodotto]="riga.prodottoDTO"

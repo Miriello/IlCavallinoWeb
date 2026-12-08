@@ -1,10 +1,12 @@
-<app-card titolo ="Riepilogo ordini">
-    @for(ordine of ordini(); track ordine.id){
-    <app-ordine-riga
-    [ordine]="ordine"
-    modalita="user"
-    />
-    } @empty {
-        <p> Nessun ordine presente </p>
-    }
-</app-card>
+<div class="pagina">
+    <app-card titolo ="Riepilogo ordini">
+        @for(ordine of ordini(); track ordine.id){
+        <app-ordine-riga
+        [ordine]="ordine"
+        modalita="user"
+        />
+        } @empty {
+            <p> Nessun ordine presente </p>
+        }
+    </app-card>
+</div>

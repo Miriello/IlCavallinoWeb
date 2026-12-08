@@ -6,8 +6,8 @@
   --colore_secondario: red;
   --colore_terziario: red;
   --colore_evidenziazione: grey;
-  --colore_sfondo: red;
-  --colore_sfondo_navbar: red;
+  --colore_sfondo: white;
+  --colore_sfondo_navbar: rgb(166, 0, 0);
   --colore_testo_navbar:white;
   --colore_logo:white;
   --colore_testo: black;
@@ -21,7 +21,7 @@
   --colore_bottone_rimuovi:red;
   --colore_bottone_modifica: grey;
   --colore_bottone_elimina:red ;
-  --colore_sfondo_card:rgba(236, 141, 141, 0.813);
+  --colore_sfondo_card:rgb(166, 0, 0);
   --colore_sfondo_righe:rgb(255, 255, 255);
   --colore_tabs:grey;
 
@@ -44,7 +44,7 @@
   --dimensione_immagine_illustrativa:500px;
 
   --dimensione_font_titolo:20px;
-  --dimensione_font_titoli_card:15px;
+  --dimensione_font_titoli_card:18px;
   --dimensione_prezzo_card:10px;
   --dimensione_prezzo_riga:8px; 
   --dimensione_font_elementi_navbar:10px;
@@ -60,8 +60,9 @@
   --distanza_tra_elementi:10px;
   --distanza_tra_sezioni:20px;
 
+  --spessore_bordo:1px;
   --spessore_bordo_card:1px;
-  --stile_bordo_card:block;
+  --stile_bordo_card:solid;
 }
 
 .riga {
@@ -74,7 +75,7 @@
   margin-bottom: var(--distanza_tra_elementi);
   
   background-color: var(--colore_sfondo_righe);
-  border: var(--spessore_bordo) solid var(--colore_bordi);
+  border: var(--spessore_bordo) solid var(--colore_bordo);
   border-radius: var(--raggio_riga);
 }
 
@@ -131,10 +132,18 @@
   opacity:0.8;
 }
 
-.form-prodotti{
+.form-gestione{
   display: flex;
   flex-direction: column;
-  gap:5px;
+  gap:var(--distanza_tra_elementi);
+}
+
+.form-gestione input, .form-gestione select {
+  padding: 10px;
+  border: 1px var(--colore_bordo);
+  border-radius: 6px;
+  font-family: var(--font_principale);
+  font-size: 14px;
 }
 
 .card{
@@ -153,7 +162,17 @@
 
 .card h2 {
   margin:0;
-  font-size: var(--dimensione_fond_titoli_card);
+  font-size: var(--dimensione_font_titoli_card);
+}
+
+.pagina {
+    max-width: var(--dimensione_max_pagina);
+    margin: 20px auto;
+    padding: var(--distanza_dei_contenuti_dal_bordo);
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--distanza_tra_sezioni);
 }
 
 body{
@@ -162,3 +181,4 @@ body{
   background-color: var(--colore_sfondo);
   color:var(--colore_testo);
 }
+

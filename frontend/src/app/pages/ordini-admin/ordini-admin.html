@@ -1,11 +1,13 @@
-<app-card titolo = "Pagina Ordini">
-    @for(ordine of ordini(); track ordine.id){
-    <app-ordine-riga 
-    [ordine]="ordine"
-    modalita="admin"
-    (elimina)="eliminaOrdine($event)"
-    />
-    } @empty {
-    <p>Nessun ordine presente! </p>
-    }
-</app-card>
+<div class = "pagina">
+    <app-card titolo = "Pagina Ordini">
+        @for(ordine of ordini(); track ordine.id){
+        <app-ordine-riga 
+        [ordine]="ordine"
+        modalita="admin"
+        (elimina)="eliminaOrdine($event)"
+        />
+        } @empty {
+        <p>Nessun ordine presente! </p>
+        }
+    </app-card>
+</div>
