@@ -2,7 +2,6 @@ import { Component, computed } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { CarrelloService } from '../../services/carrello';
 import { inject } from '@angular/core';
-import { RigaCarrello } from '../../models/rigaCarrello';
 import { Card } from '../../components/cards/card/card';
 import { ProdottoRiga } from '../../components/riga/prodotto-riga/prodotto-riga';
 import { Prodotto } from '../../models/prodotto';

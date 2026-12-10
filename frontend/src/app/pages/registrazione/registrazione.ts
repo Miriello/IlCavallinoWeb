@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { AutenticazioneService } from '../../services/autenticazione';
 
 @Component({
@@ -11,6 +11,7 @@ import { AutenticazioneService } from '../../services/autenticazione';
 })
 export class Registrazione {
   private autenticazioneService = inject(AutenticazioneService);
+  private router = inject(Router);
   username = '';
   email = '';
   password = '';
@@ -22,9 +23,15 @@ export class Registrazione {
       username:this.username,
       password: this.password,
       email: this.email}).subscribe({
-        next: (risposta) => {
+        next: async (risposta) => {
           this.autenticazioneService.impostaAutenticazione(risposta);
           this.messaggio='Registrazione completata, benvenuto' +risposta.username;
+          if(risposta.ruolo== 'USER'){
+            this.router.navigate(['/menu']);
+          }
+          if(risposta.ruolo == 'ADMIN'){
+            this.router.navigate(['/homepage']);
+          }
         },
         error:()=>{
           this.errore='Registrazione fallita';

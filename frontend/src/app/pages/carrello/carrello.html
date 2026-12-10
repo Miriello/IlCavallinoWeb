@@ -1,21 +1,23 @@
-<app-card titolo = "pagina"> 
-  @for(riga of carrelloService.carrello(); track riga.prodottoDTO.id){
-    <app-prodotto-riga 
-    [prodotto]="riga.prodottoDTO"
-    [quantita]="riga.unita"
-    [prezzo]="riga.prezzo" 
-    modalita="carrello"
-    (aggiungi)="aumentaQuantita($event)"
-    (rimuovi)="diminuisciQuantita($event)"
-    (elimina)="eliminaProdotto($event)"
-    />
-  } @empty {
-    <p> Il carrello è vuoto </p>
-    <a routerLink="/menu">Torna al menu</a>
-  }
-  </app-card>
-  <app-card>
-    <strong> Subtotale: {{ carrelloService.importoCarrello() | currency: 'EUR' }}</strong>
-    <button type="button" (click) ="confermaOrdine()"> Conferma Ordine </button>
-    <button type="button" (click) ="svuotaCarrello()"> Svuota Carrello </button>
-  </app-card>
+<div class="pagina">
+  <app-card titolo = "Il mio carrello"> 
+    @for(riga of carrelloService.carrello(); track riga.prodottoDTO.id){
+      <app-prodotto-riga 
+      [prodotto]="riga.prodottoDTO"
+      [quantita]="riga.unita"
+      [prezzo]="riga.prezzo" 
+      modalita="carrello"
+      (aggiungi)="aumentaQuantita($event)"
+      (rimuovi)="diminuisciQuantita($event)"
+      (elimina)="eliminaProdotto($event)"
+      />
+    } @empty {
+      <p> Il carrello è vuoto </p>
+      <a routerLink="/menu">Torna al menu</a>
+    }
+    </app-card>
+    <app-card>
+      <strong> Subtotale: {{ carrelloService.importoCarrello() | currency: 'EUR' }}</strong>
+      <button type="button" class="bottone bottone-aggiungi" (click) ="confermaOrdine()"> Conferma Ordine </button>
+      <button type="button" class="bottone bottone-elimina" (click) ="svuotaCarrello()"> Svuota Carrello </button>
+    </app-card>
+  </div>

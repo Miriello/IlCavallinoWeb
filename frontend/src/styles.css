@@ -15,13 +15,13 @@
   --colore_bordo_card: black;
   --colore_messaggio_ok: green;
   --colore_messaggio_errore: red;
-  --colore_sfondo_pulsante_navbar:red;
+  --colore_sfondo_pulsanti_navbar:red;
   --colore_bottone_info: grey;
   --colore_bottone_aggiungi:green;
   --colore_bottone_rimuovi:red;
   --colore_bottone_modifica: grey;
   --colore_bottone_elimina:red ;
-  --colore_sfondo_card:rgb(166, 0, 0);
+  --colore_sfondo_card:rgb(234, 153, 153);
   --colore_sfondo_righe:rgb(255, 255, 255);
   --colore_tabs:grey;
 
@@ -36,7 +36,7 @@
   --opacita_form:0.0;
   --opacita_navbar:0.0;
 
-  --dimensione_max_pagina:1100px;
+  --dimensione_max_pagina:1300px;
   --dimensione_icona_bottone:20px;
   --dimensione_bottone:40px;
   --distanza_dei_contenuti_dal_bordo:10px;

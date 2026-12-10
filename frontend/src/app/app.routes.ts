@@ -22,5 +22,6 @@ export const routes: Routes = [
     { path: 'allergeni', component: Allergeni},
     { path: 'ingredienti', component: Ingredienti},
     { path: 'prodotti', component: Prodotti},
-    { path: 'ordiniAdmin', component: OrdiniAdmin}
+    { path: 'ordiniAdmin', component: OrdiniAdmin},
+    { path: '**', component:Homepage} //WILDCARD ROUTE --> TUTTE LE RICHIESTE CHE NON SEGUONO UN PATH ESISTENTE VENGONO RIMBALZATE SULLA HOMEPAGE
 ];

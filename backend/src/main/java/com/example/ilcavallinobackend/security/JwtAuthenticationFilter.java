@@ -37,7 +37,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         }
 
         final String jwt = header.substring(7);
-        System.out.println("JWT RICEVUTO: " + jwt.equals("TOKEN_DI_TEST"));
         try {
             final String username = jwtService.estraiUsername(jwt);
             System.out.println("USERNAME DAL JWT: " + username);
